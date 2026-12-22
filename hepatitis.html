@@ -1238,6 +1238,41 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     { q: 'HBsAg 阳性母亲的新生儿，正确的处理是', o: ['只接种乙肝疫苗', '只注射 HBIG', '出生后 12 小时内注射 HBIG 并接种第 1 剂疫苗', '满月后接种疫苗', '禁止母乳喂养'], a: 2, why: 'HBIG 100 IU + 疫苗（0、1、6 个月），保护率 95% 以上。', id: 'prev' }
   ];
 
+  /* ---------- 两对半判读器：在“两对半”的要点栏里点按钮切换阴阳性 ---------- */
+  // m 有五个字段：HBsAg、antiHBs、HBeAg、antiHBe、antiHBc，true = 阳性，false = 阴性；返回一句判读结果
+  function interpretHBV(m) {
+    // 先挑出少见和互相矛盾的组合，否则会被下面的常规顺序误判（例如只有 HBeAg 阳性会落到“易感”）
+    if (m.HBsAg && m.antiHBs) return '恢复期（HBsAg 尚未消失、抗-HBs 已产生），或 S 基因变异、感染了免疫逃避株';   // p40
+    if (m.HBeAg && !m.HBsAg) return '少见，先复查：HBeAg 一般只见于 HBsAg 阳性的血清';   // p28
+    if (m.HBeAg && m.antiHBe) return '少见：多在 e 抗原血清转换途中（HBeAg 将消失、抗-HBe 刚产生），隔段时间再查';   // p29、p40
+    if (m.antiHBe && !m.antiHBc && !m.antiHBs) return '少见，先复查：感染过的人几乎都能查到抗-HBc';   // p29
+    // 常规顺序：① HBsAg 看现在有没有感染，② 有感染再看 e 抗原和 e 抗体，③ 没有感染再看抗-HBs、抗-HBc
+    if (m.HBsAg) {
+      if (!m.antiHBc) return '感染早期：血中最先出现 HBsAg，抗-HBc 还没产生' + (m.HBeAg ? '；HBeAg 阳性，传染性强' : '');
+      if (m.HBeAg) return '大三阳：病毒复制活跃，传染性强';
+      if (m.antiHBe) return '小三阳：复制多已减弱、传染性降低，但仍要查 HBV DNA';
+      return '急性或慢性 HBV 感染：再查抗-HBc IgM 和 HBV DNA';
+    }
+    if (m.antiHBs) return m.antiHBc || m.antiHBe ? '既往感染已恢复，有免疫力' : '接种疫苗后有免疫力（也可见于既往感染）';
+    if (m.antiHBc) return '既往感染或窗口期（HBsAg 已转阴、抗-HBs 还没出现），也可能是低水平感染：查抗-HBc IgM 和 HBV DNA';   // p28、p29、p40
+    return '易感：没感染过也没有免疫力，应接种乙肝疫苗';
+  }
+  var HB = [['HBsAg', 'HBsAg'], ['antiHBs', '抗-HBs'], ['HBeAg', 'HBeAg'], ['antiHBe', '抗-HBe'], ['antiHBc', '抗-HBc']], hb = { HBsAg: true, antiHBs: false, HBeAg: true, antiHBe: false, antiHBc: true };
+  function hbPanel() {
+    return '<div class="box tip" id="hbTool"><b class="t">点按钮切换阴阳性，看怎么判读</b><p>' + HB.map(function (h) { var on = hb[h[0]]; return '<button type="button" data-hb="' + h[0] + '" aria-pressed="' + on + '" style="margin:3px;padding:5px 11px;border-radius:99px;border:1px solid ' + (on ? 'var(--acc)' : 'var(--line)') + ';background:' + (on ? 'var(--acc2)' : 'var(--pan)') + '">' + h[1] + (on ? ' ＋' : ' －') + '</button>'; }).join('') + '</p><p><b>' + Sh.esc(interpretHBV(hb)) + '</b></p></div>';
+  }
+  (function () {
+    var it = ITEMS.filter(function (x) { return x.id === 'markers'; })[0], base = it.html;
+    // 截图和导出笔记时（?shot=1）不放判读器：静态图和笔记里的按钮点不了
+    it.html = function () { return (document.documentElement.classList.contains('shot') ? '' : hbPanel()) + base; };
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-hb]'); if (!b) return;
+      var k = b.getAttribute('data-hb'); hb[k] = !hb[k];
+      document.getElementById('hbTool').outerHTML = hbPanel();
+      document.querySelector('[data-hb="' + k + '"]').focus();   // 重画后焦点还给刚按的按钮，键盘可以接着按
+    });
+  })();
+
   K.page({
     title: '病毒性肝炎图解',
     sub: '五型对比，HBV 基因组与两对半，慢性 HBV 感染自然史，急性黄疸型肝炎，肝衰竭分类与分期，抗病毒指征与药物，母婴阻断',
