@@ -202,7 +202,7 @@
       mix: '吉兰-巴雷综合征：对称性、有感觉障碍、脑脊液蛋白-细胞分离、起病一般不发热。',
       fig: function (F, q) {
         H.cap(F, '不对称弛缓性瘫痪');
-        H.man(F, q, [['thighL', 'organ', { rx: 14, ry: 34, color: '#e8962e', lc: C.amber, label: '左下肢软瘫', lx: 60, ly: 262, size: 13 }, 700], ['calfL', 'organ', { rx: 11, ry: 28, color: '#e8962e' }, 700], [[0, 196], 'ring', { r: 11, color: C.purple, label: '脊髓前角', lx: -84, ly: 160, size: 13 }, 1300]], { y: 44, s: .86 });
+        H.man(F, q, [['thighL', 'organ', { rx: 14, ry: 34, color: 'var(--org)', lc: C.amber, label: '左下肢软瘫', lx: 60, ly: 262, size: 13 }, 700], ['calfL', 'organ', { rx: 11, ry: 28, color: 'var(--org)' }, 700], [[0, 196], 'ring', { r: 11, color: C.purple, label: '脊髓前角', lx: -84, ly: 160, size: 13 }, 1300]], { y: 44, s: .86 });
         var g = S('g', null, F); K.text(g, 186, 376, '近端重于远端，腱反射消失，感觉正常', { size: 13.5, bold: true, anchor: 'middle' });
         [['隐性 90%+', 200, C.green], ['顿挫 4–8%', 66, C.amber], ['瘫痪少见', 66, C.red]].reduce(function (x, r) { S('rect', { x: x, y: 398, width: r[1], height: 28, rx: 5, fill: r[2], 'fill-opacity': .75 }, g); T(g, x + r[1] / 2, 416, r[0], { 'font-size': 11.5, 'text-anchor': 'middle', 'font-weight': 700, fill: 'var(--on)' }); return x + r[1] + 4; }, 16); K.text(g, 186, 450, '绝大多数人感染后没有症状', { size: 12.5, anchor: 'middle', cls: 't-mut' }); q.show(g, 1900);
       } },
@@ -238,7 +238,7 @@
         var t = S('g', null, F); [-1, 1].forEach(function (s) { [0, 1, 2, 3].forEach(function (i) { S('path', { d: 'M' + (186 + s * 22) + ',' + (108 + i * 9) + ' q' + s * 20 + ',' + (-14 + i * 9) + ' ' + s * 40 + ',' + (-6 + i * 12), fill: 'none', stroke: '#6b4a32', 'stroke-width': 4, 'stroke-linecap': 'round' }, t); }); }); S('ellipse', { cx: 186, cy: 124, rx: 30, ry: 36, fill: '#8a5a3a', stroke: '#5a3a22', 'stroke-width': 2 }, t); S('ellipse', { cx: 186, cy: 88, rx: 10, ry: 9, fill: '#5a3a22' }, t); q.show(t, 300);
         H.card(F, q, 184, 'SFTS', '发热 + 血小板↓ + 白细胞↓ + 胃肠道症状', C.red, 1000);
         H.card(F, q, 254, '人嗜粒细胞无形体病', '发热 + 全血细胞减少 + 转氨酶升高', C.purple, 1700);
-        var g = S('g', null, F); K.card(g, 16, 324, 340, 124, '莱姆病', '慢性游走性红斑：', { color: C.teal, size: 13, tsize: 14 }); S('circle', { cx: 262, cy: 394, r: 38, fill: 'none', stroke: '#e2384f', 'stroke-width': 9, 'stroke-opacity': .7 }, g); S('circle', { cx: 262, cy: 394, r: 12, fill: '#e2384f', 'fill-opacity': .55 }, g); K.text(g, 30, 408, '叮咬处红斑向外', { size: 13 }); K.text(g, 30, 428, '扩大，中央变淡', { size: 13 }); q.show(g, 2400);
+        var g = S('g', null, F); K.card(g, 16, 324, 340, 124, '莱姆病', '慢性游走性红斑：', { color: C.teal, size: 13, tsize: 14 }); S('circle', { cx: 262, cy: 394, r: 38, fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 9, 'stroke-opacity': .7 }, g); S('circle', { cx: 262, cy: 394, r: 12, fill: 'var(--lesion)', 'fill-opacity': .55 }, g); K.text(g, 30, 408, '叮咬处红斑向外', { size: 13 }); K.text(g, 30, 428, '扩大，中央变淡', { size: 13 }); q.show(g, 2400);
       } },
     { id: 'typhus', name: '流行性与地方性斑疹伤寒', short: '斑疹伤寒', group: G4, p: '第 10 版 p151–156',
       rows: [
@@ -271,7 +271,7 @@
       fig: function (F, q) {
         H.cap(F, '仔细找焦痂');
         H.man(F, q, [['axR', 'eschar', { label: '腋窝', lx: -88, ly: 88, color: C.red }, 500], ['groinL', 'eschar', { label: '腹股沟、会阴', lx: 62, ly: 236, color: C.red, size: 13 }, 900], [[-20, 196], 'eschar', { label: '腰背', lx: -84, ly: 190, color: C.red }, 1300], ['axL', 'node', { label: '附近淋巴结大', lx: 88, ly: 96, color: C.amber, size: 13 }, 1700], ['face', 'flush', { rx: 22, ry: 18, op: .4, label: '颜面潮红', lx: 66, ly: 26, color: C.red }, 2100], ['chest', 'macule', { r: 26, n: 18 }, 2500]], { y: 48, s: .86 });
-        var g = S('g', null, F); S('ellipse', { cx: 70, cy: 398, rx: 44, ry: 30, fill: '#e2384f', 'fill-opacity': .4 }, g); S('ellipse', { cx: 70, cy: 398, rx: 24, ry: 16, fill: '#231a17' }, g); K.text(g, 130, 392, '焦痂：黑色痂皮，周围红晕', { size: 13.5, bold: true }); K.text(g, 130, 414, '不痛不痒，脱落后成溃疡', { size: 13 }); q.show(g, 3000);
+        var g = S('g', null, F); S('ellipse', { cx: 70, cy: 398, rx: 44, ry: 30, fill: 'var(--lesion)', 'fill-opacity': .4 }, g); S('ellipse', { cx: 70, cy: 398, rx: 24, ry: 16, fill: '#231a17' }, g); K.text(g, 130, 392, '焦痂：黑色痂皮，周围红晕', { size: 13.5, bold: true }); K.text(g, 130, 414, '不痛不痒，脱落后成溃疡', { size: 13 }); q.show(g, 3000);
       } }
   ];
 

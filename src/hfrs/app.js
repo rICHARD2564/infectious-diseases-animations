@@ -89,7 +89,7 @@
     K.title(g, '发热期体征：三痛、三红、渗出与出血', '第 10 版 p123');
     var P = K.person(g, 330, 60, 1.22, {});
     var flush = S('g', null, g);
-    [['face', 24, 22], ['neck', 12, 10], ['chestU', 36, 16]].forEach(function (f) { var a = P.at(f[0]); S('ellipse', { cx: a[0], cy: a[1], rx: f[1] * 1.22, ry: f[2] * 1.22, fill: '#e2384f', 'fill-opacity': 0.42 }, flush); });
+    [['face', 24, 22], ['neck', 12, 10], ['chestU', 36, 16]].forEach(function (f) { var a = P.at(f[0]); S('ellipse', { cx: a[0], cy: a[1], rx: f[1] * 1.22, ry: f[2] * 1.22, fill: 'var(--lesion)', 'fill-opacity': 0.42 }, flush); });
     var M = [
       [flush, 400],
       [P.mark('head', 'pain', { label: '头痛', lx: -78, ly: 4, color: C.red }), 1200],
@@ -100,7 +100,7 @@
       [P.mark('chestL', 'pete', { n: 10, r: 9, seed: 5 }), 4000]
     ];
     M.forEach(function (m) { q.show(m[0], m[1]); });
-    var fl = K.text(g, 330, 512, '三红：面、颈、上胸部潮红，似酒醉貌', { size: 14, bold: true, color: '#e2384f', anchor: 'middle' });
+    var fl = K.text(g, 330, 512, '三红：面、颈、上胸部潮红，似酒醉貌', { size: 14, bold: true, color: 'var(--lesion)', anchor: 'middle' });
     q.show(fl, 600);
     var cs = [
       K.card(g, 600, 62, 336, 0, '感染中毒', ['畏寒、高热 38–40℃，一般 4–6 天', '三痛：头痛（两颞、前额）、腰痛（突发剧烈腰痛警惕肾破裂）、眼眶痛', '食欲缺乏、恶心、呕吐，可有腹痛'], { color: C.red, size: 13.5, gap: 4 }),

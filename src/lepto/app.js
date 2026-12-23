@@ -13,15 +13,15 @@
     var ld = K.text(g, 160, 346, '犬：雨水型（犬群，较轻）', { size: 13.5, bold: true, color: C.mut });
     [[rat, lr], [pig, lp], [dog, ld]].forEach(function (p, i) { q.show(p[0], 300 + i * 600); q.show(p[1], 300 + i * 600); });
     var water = S('g', null, g);
-    S('path', { d: 'M470,300 C520,286 560,314 610,300 C660,286 700,314 750,300 L750,360 L470,360 Z', fill: '#5fb0ff', 'fill-opacity': .3, stroke: '#3f86d8' }, water);
+    S('path', { d: 'M470,300 C520,286 560,314 610,300 C660,286 700,314 750,300 L750,360 L470,360 Z', fill: '#5fb0ff', 'fill-opacity': .3, stroke: 'var(--stt)' }, water);
     K.text(water, 610, 386, '疫水：稻田、洪水、暴雨积水', { size: 13.5, anchor: 'middle', bold: true, color: C.blue });
     q.show(water, 2000);
     var sp = [];
     for (var i = 0; i < 5; i++) sp.push(K.bug(g, 500 + i * 52, 326, 'spiro', { color: SP }));
-    var P = K.person(g, 850, 110, 0.95, {});
-    var ins = K.arrow(g, 760, 330, 826, 400, { color: C.amber, w: 2.5, label: '经皮肤、黏膜（破损处）', lx: -60, ly: 52 });
+    var P = K.person(g, 850, 100, 0.8, {});
+    var ins = K.arrow(g, 760, 326, 828, 372, { color: C.amber, w: 2.5, label: '经皮肤、黏膜（破损处）', lx: -58, ly: 60 });
     q.show(P.g, 2600); q.show(ins, 3200);
-    var cs = K.card(g, 24, 420, 912, 0, null, ['直接接触疫水是主要感染方式（收割水稻、洪水）；也可经消化道（鼠尿污染食物和水）、鼠犬咬伤', '夏秋季 6–10 月；青壮年男性；农民、渔民、屠宰工、矿工；人尿酸性，人作为传染源意义不大'], { color: C.green, size: 13.5, gap: 4 });
+    var cs = K.card(g, 24, 436, 912, 0, null, ['直接接触疫水是主要感染方式（收割水稻、洪水）；也可经消化道（鼠尿污染食物和水）、鼠犬咬伤', '夏秋季 6–10 月；青壮年男性；农民、渔民、屠宰工、矿工；人尿酸性，人作为传染源意义不大'], { color: C.green, size: 13.5, gap: 4 });
     q.show(cs.g, 4200);
     q.tick = function (t) { sp.forEach(function (s, i) { s.setAttribute('transform', 'translate(' + (500 + i * 52 + 6 * Math.sin(t / 300 + i)) + ',' + (326 + 3 * Math.cos(t / 250 + i)) + ')'); }); };
   }
@@ -77,13 +77,14 @@
   function dLung(g, q) {
     K.title(g, '肺弥漫性出血型：数小时至 24 小时走完三期', '第 10 版 p248–249');
     var L = S('g', null, g), cx = 210, cy = 280;
-    [-1, 1].forEach(function (s) { S('path', { d: 'M' + (cx + s * 20) + ',' + (cy - 150) + ' C' + (cx + s * 140) + ',' + (cy - 150) + ' ' + (cx + s * 160) + ',' + (cy + 60) + ' ' + (cx + s * 140) + ',' + (cy + 130) + ' C' + (cx + s * 90) + ',' + (cy + 150) + ' ' + (cx + s * 40) + ',' + (cy + 140) + ' ' + (cx + s * 20) + ',' + (cy + 120) + ' Z', fill: '#f0c4c0', stroke: '#b5655a', 'stroke-width': 2 }, L); });
-    S('rect', { x: cx - 8, y: cy - 200, width: 16, height: 70, rx: 6, fill: '#d9a9a3' }, L);
-    var spots = S('g', null, g), dots = [];
+    [-1, 1].forEach(function (s) { S('path', { d: 'M' + (cx + s * 20) + ',' + (cy - 150) + ' C' + (cx + s * 140) + ',' + (cy - 150) + ' ' + (cx + s * 160) + ',' + (cy + 60) + ' ' + (cx + s * 140) + ',' + (cy + 130) + ' C' + (cx + s * 90) + ',' + (cy + 150) + ' ' + (cx + s * 40) + ',' + (cy + 140) + ' ' + (cx + s * 20) + ',' + (cy + 120) + ' Z', fill: 'var(--lung)', stroke: 'var(--lung-edge)', 'stroke-width': 2 }, L); });
+    var cp = S('clipPath', { id: 'lungclip' }, g); [].forEach.call(L.querySelectorAll('path'), function (p) { cp.appendChild(p.cloneNode()); });
+    S('rect', { x: cx - 8, y: cy - 200, width: 16, height: 70, rx: 6, fill: 'var(--lung)', stroke: 'var(--lung-edge)', 'stroke-width': 1.4 }, L);
+    var spots = S('g', { 'clip-path': 'url(#lungclip)' }, g), dots = [];
     var R = (function () { var s = 7; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })();
     for (var i = 0; i < 140; i++) {
       var side = i % 2 ? 1 : -1, x = cx + side * (40 + R() * 100), y = cy - 120 + R() * 240;
-      dots.push(S('circle', { cx: x, cy: y, r: 3 + R() * 5, fill: '#b3162a', 'fill-opacity': .75, opacity: 0 }, spots));
+      dots.push(S('circle', { cx: x, cy: y, r: 3 + R() * 5, fill: 'var(--blood)', 'fill-opacity': .85, opacity: 0 }, spots));
     }
     K.text(g, cx, 470, '非破裂性、弥漫性肺毛细血管漏出性出血', { size: 13.5, bold: true, anchor: 'middle', color: C.red });
     var vs = S('g', null, g);

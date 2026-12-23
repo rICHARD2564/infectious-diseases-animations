@@ -26,15 +26,15 @@
     K.text(g, 466, 162, '水面 = 有无临床表现', { size: 12, anchor: 'end', cls: 't-mut' });
     var body = S('path', { d: 'M128,170 L330,170 L370,210 L395,250 L410,330 L420,420 L330,490 L200,500 L120,460 L90,350 L105,250 L112,210 Z', fill: '#cfe3f3', 'fill-opacity': .62, stroke: '#7fb2da', 'stroke-width': 1.5 }, g);
     var band = S('path', { d: 'M128,170 L330,170 L370,210 L395,250 L105,250 L112,210 Z', fill: '#e0a526', 'fill-opacity': .45, stroke: '#b8860b', 'stroke-width': 1.2 }, g);
-    var tip = S('path', { d: 'M180,170 L215,112 L250,126 L282,170 Z', fill: '#e2384f', 'fill-opacity': .6, stroke: '#c0392b', 'stroke-width': 1.5 }, g);
+    var tip = S('path', { d: 'M180,170 L215,112 L250,126 L282,170 Z', fill: 'var(--lesion)', 'fill-opacity': .6, stroke: '#c0392b', 'stroke-width': 1.5 }, g);
     var lt = K.text(g, 232, 100, '显性感染（比重最低）', { size: 14, bold: true, anchor: 'middle', color: C.red });
     var lb = K.text(g, 250, 217, '病原携带状态（次之）', { size: 14, bold: true, anchor: 'middle', color: '#5a3d06' });
     var lh = K.text(g, 255, 372, '隐性感染（最常见）', { size: 18, bold: true, anchor: 'middle', color: DARK });
     var LT = S('g', null, g);
-    S('ellipse', { cx: 250, cy: 450, rx: 66, ry: 20, fill: '#8e63d6', 'fill-opacity': .18, stroke: '#6d4aa8', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, LT);
+    S('ellipse', { cx: 250, cy: 450, rx: 66, ry: 20, fill: 'var(--cn)', 'fill-opacity': .18, stroke: 'var(--cn)', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, LT);
     K.text(LT, 250, 455, '潜伏性感染', { size: 13, bold: true, anchor: 'middle', color: '#4b2a7a' });
     var CL = S('g', null, g);
-    K.bug(CL, 64, 116, 'rod', { color: '#8e63d6', s: 1.4 });
+    K.bug(CL, 64, 116, 'rod', { color: 'var(--cn)', s: 1.4 });
     S('path', { d: 'M50,104 L78,128 M78,104 L50,128', stroke: C.green, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, CL);
     K.text(CL, 64, 150, '病原体被清除', { size: 12.5, bold: true, anchor: 'middle', color: C.green });
     var defs = [
@@ -100,7 +100,7 @@
     var hx = [57, 369, 681], hd = [['传染源', C.red], ['传播途径', C.amber], ['易感人群', C.blue]];
     var hb = hd.map(function (h, i) { return K.box(g, hx[i], 58, 230, 46, h[0], { color: h[1], size: 19 }); });
     var a1 = K.arrow(g, 291, 81, 365, 81, { color: 'var(--mut)', w: 2.5 }), a2 = K.arrow(g, 603, 81, 677, 81, { color: 'var(--mut)', w: 2.5 });
-    var f1 = K.flow(g, 'M291,81 L363,81', 4, { color: '#8e63d6', r: 4, period: 1600 }), f2 = K.flow(g, 'M603,81 L675,81', 4, { color: '#8e63d6', r: 4, period: 1600 });
+    var f1 = K.flow(g, 'M291,81 L363,81', 4, { color: 'var(--cn)', r: 4, period: 1600 }), f2 = K.flow(g, 'M603,81 L675,81', 4, { color: 'var(--cn)', r: 4, period: 1600 });
     var cs = [
       ['名解：传染源', ['体内有病原体生存、繁殖并能将病原体排出体外的人和动物', '① 患者：多数病最重要，发病早期传染性最大', '② 隐性感染者：流脑、脊灰', '③ 病原携带者：伤寒、菌痢', '④ 受感染的动物：啮齿类最常见；鼠疫、狂犬病中动物发病，乙脑、恙虫病中动物不发病'], C.red],
       ['传播途径', ['呼吸道：麻疹、白喉、结核、禽流感、SARS', '消化道：伤寒、菌痢、霍乱', '接触：钩体、血吸虫、钩虫（疫水、土壤）；性接触：HIV、HBV、HCV、梅毒、淋病', '虫媒：疟疾（按蚊）、流行性斑疹伤寒（人虱）、地方性斑疹伤寒（鼠蚤）、黑热病（白蛉）、莱姆病（硬蜱）、恙虫病（恙螨）', '血液、体液：疟疾、乙肝、丙肝、艾滋病', '医源性：器械、血制品污染', '以上为水平传播；母婴传播 = 垂直传播'], C.amber],
@@ -266,7 +266,7 @@
       if (t[3] === 'pe') { for (k = 0; k < 16; k++) S('circle', { cx: cx - 58 + (k * 37 % 116), cy: cy - 12 + (k * 13 % 24), r: 1.6, fill: '#b3162a' }, c.g); S('ellipse', { cx: cx + 36, cy: cy, rx: 12, ry: 7, fill: '#6d2b6b', 'fill-opacity': .7 }, c.g); }
       if (t[3] === 've') [[-40, 0], [-18, -6], [4, 6], [26, -4], [46, 6]].forEach(function (p, j) { S('circle', { cx: cx + p[0], cy: cy + p[1], r: 5, fill: j === 4 ? '#f3e3a1' : '#fff7f0', stroke: '#e0697c', 'stroke-width': 1.2 }, c.g); });
       if (t[3] === 'ur') [[-30, -2, 18, 9], [8, 4, 22, 10], [44, -6, 12, 7]].forEach(function (p) { S('ellipse', { cx: cx + p[0], cy: cy + p[1], rx: p[2], ry: p[3], fill: '#f6d1d6', stroke: '#e57f8f', 'stroke-width': 1.2 }, c.g); });
-      if (t[3] === 'es') { S('ellipse', { cx: cx, cy: cy, rx: 12, ry: 9, fill: '#e2384f', 'fill-opacity': .45 }, c.g); S('ellipse', { cx: cx, cy: cy, rx: 6.5, ry: 5, fill: '#231a17' }, c.g); }
+      if (t[3] === 'es') { S('ellipse', { cx: cx, cy: cy, rx: 12, ry: 9, fill: 'var(--lesion)', 'fill-opacity': .45 }, c.g); S('ellipse', { cx: cx, cy: cy, rx: 6.5, ry: 5, fill: '#231a17' }, c.g); }
       var p = K.para(c.g, x + 12, 376, t[1], { size: 12, width: 152 });
       c.p = p;
       return c;

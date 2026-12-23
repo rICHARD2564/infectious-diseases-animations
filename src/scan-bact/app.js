@@ -131,10 +131,10 @@
         [[16, '分泌性', C.blue, 0], [192, '侵袭性', C.red, 1]].forEach(function (r) {
           var g = S('g', null, F), x = r[0], i;
           S('rect', { x: x, y: 48, width: 164, height: 134, rx: 12, fill: 'var(--pan)', stroke: K.mix(r[2], 55), 'stroke-width': 1.4 }, g); K.text(g, x + 82, 70, r[1], { size: 15, bold: true, anchor: 'middle', color: r[2] });
-          for (i = 0; i < 6; i++) S('rect', { x: x + 11 + i * 24, y: 126, width: 22, height: 30, rx: 5, fill: '#f0b9b4', stroke: '#c27a73' }, g);
-          S('rect', { x: x + 11, y: 157, width: 142, height: 15, fill: '#f6dfcf', stroke: '#d3b49c' }, g);
-          if (!r[3]) { for (i = 0; i < 4; i++) K.bug(g, x + 28 + i * 36, 118, 'rod', { color: '#8e63d6', s: .8 }); for (i = 0; i < 3; i++) K.arrow(g, x + 46 + i * 36, 140, x + 46 + i * 36, 84, { color: C.blue, w: 2.6 }); }
-          else { S('path', { d: 'M' + (x + 44) + ',124 q38,46 78,0 Z', fill: '#7a3b3b', 'fill-opacity': .9 }, g); for (i = 0; i < 4; i++) K.bug(g, x + 28 + i * 36, i % 2 ? 164 : 142, 'rod', { color: '#8e63d6', s: .8 }); for (i = 0; i < 9; i++) S('circle', { cx: x + 48 + (i * 29) % 72, cy: 88 + (i * 13) % 32, r: 2.6 + i % 2, fill: '#d9384c' }, g); }
+          for (i = 0; i < 6; i++) S('rect', { x: x + 11 + i * 24, y: 126, width: 22, height: 30, rx: 5, fill: 'var(--muc)', stroke: 'var(--muc-edge)' }, g);
+          S('rect', { x: x + 11, y: 157, width: 142, height: 15, fill: 'var(--sub)', stroke: 'var(--sub-edge)' }, g);
+          if (!r[3]) { for (i = 0; i < 4; i++) K.bug(g, x + 28 + i * 36, 118, 'rod', { color: 'var(--cn)', s: .8 }); for (i = 0; i < 3; i++) K.arrow(g, x + 46 + i * 36, 140, x + 46 + i * 36, 84, { color: C.blue, w: 2.6 }); }
+          else { S('path', { d: 'M' + (x + 44) + ',124 q38,46 78,0 Z', fill: 'var(--ulc)', 'fill-opacity': .9 }, g); for (i = 0; i < 4; i++) K.bug(g, x + 28 + i * 36, i % 2 ? 164 : 142, 'rod', { color: 'var(--cn)', s: .8 }); for (i = 0; i < 9; i++) S('circle', { cx: x + 48 + (i * 29) % 72, cy: 88 + (i * 13) % 32, r: 2.6 + i % 2, fill: '#d9384c' }, g); }
           q.show(g, 400 + r[3] * 700);
         });
         H.tab(F, q, 194, [74, 137, 137], ['', '分泌性', '侵袭性'], [['部位', '小肠', '小肠末端、结肠'], ['粪便', '水样便', '黏液脓血便'], ['腹痛', '一般没有', '多有'], ['代表', '产毒性大肠埃希菌', '沙门菌、弯曲菌']], 1900, { rh: 32 });
@@ -227,7 +227,7 @@
         H.cap(F, '从结肠经门静脉到肝');
         var g = S('g', null, F); S('path', { d: 'M40,70 C120,44 300,50 336,96 C350,128 300,170 226,176 C160,182 90,186 58,158 C30,132 24,86 40,70 Z', fill: '#a8483b', stroke: '#6d2a22', 'stroke-width': 2.4 }, g); K.text(g, 262, 92, '左叶', { size: 13, bold: true, color: '#f7e6e0' }); q.show(g, 300);
         var a = S('g', null, F); S('ellipse', { cx: 122, cy: 112, rx: 50, ry: 40, fill: '#5a3322', stroke: '#e9c9a8', 'stroke-width': 3 }, a); K.text(a, 122, 108, '巧克力样', { size: 13, bold: true, anchor: 'middle', color: '#f7e6e0' }); K.text(a, 122, 126, '坏死物', { size: 13, bold: true, anchor: 'middle', color: '#f7e6e0' }); q.show(a, 1100);
-        var u = S('g', null, F); S('rect', { x: 30, y: 226, width: 312, height: 54, fill: '#f3d3bf', stroke: 'var(--skin-edge)' }, u); S('rect', { x: 30, y: 262, width: 312, height: 18, fill: '#e2ab92' }, u); S('path', { d: 'M180,226 L178,238 C150,246 152,274 188,274 C224,274 226,246 198,238 L196,226 Z', fill: '#7a2f2f' }, u); K.text(u, 186, 304, '结肠：口小底大的烧瓶样溃疡', { size: 13.5, bold: true, anchor: 'middle' }); K.arrow(u, 224, 222, 176, 158, { color: C.blue, w: 2.6 }); K.text(u, 236, 206, '门静脉', { size: 13, bold: true, color: C.blue }); q.show(u, 1700);
+        var u = S('g', null, F); S('rect', { x: 30, y: 226, width: 312, height: 54, fill: 'var(--gut)', stroke: 'var(--skin-edge)' }, u); S('rect', { x: 30, y: 262, width: 312, height: 18, fill: 'var(--mus)' }, u); S('path', { d: 'M180,226 L178,238 C150,246 152,274 188,274 C224,274 226,246 198,238 L196,226 Z', fill: 'var(--ulc)' }, u); K.text(u, 186, 304, '结肠：口小底大的烧瓶样溃疡', { size: 13.5, bold: true, anchor: 'middle' }); K.arrow(u, 224, 222, 176, 158, { color: C.blue, w: 2.6 }); K.text(u, 236, 206, '门静脉', { size: 13, bold: true, color: C.blue }); q.show(u, 1700);
         H.tab(F, q, 322, [92, 128, 128], ['', '阿米巴性', '细菌性'], [['脓肿', '右叶单个、大', '多发、小'], ['脓液', '棕褐色', '黄白色'], ['用药', '甲硝唑', '抗菌药']], 2500, { rh: 30 });
       } },
     { id: 'kala', name: '黑热病与弓形虫病', short: '黑热病、弓形虫', group: G5, p: '第 10 版 p275–283',

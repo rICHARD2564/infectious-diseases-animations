@@ -1,0 +1,72 @@
+{
+ "a2-cases": {
+  "scene": "ma3",
+  "n": 42,
+  "num": true
+ },
+ "big-cases": {
+  "scene": "schisto",
+  "n": 11
+ },
+ "cns-inf": {
+  "scene": "jepath",
+  "n": 9
+ },
+ "enteric": {
+  "scene": "inv",
+  "n": 9
+ },
+ "general": {
+  "scene": "fever",
+  "n": 10
+ },
+ "glossary": {
+  "scene": "incub",
+  "n": 38
+ },
+ "hepatitis": {
+  "scene": "acute",
+  "n": 8
+ },
+ "hfrs": {
+  "scene": "fever",
+  "n": 8
+ },
+ "hiv": {
+  "scene": "nat",
+  "n": 8
+ },
+ "lepto": {
+  "scene": "src",
+  "n": 8
+ },
+ "parasites": {
+  "scene": "sacute",
+  "n": 9
+ },
+ "recall": {
+  "scene": "pgl",
+  "n": 24,
+  "num": true
+ },
+ "scan-bact": {
+  "scene": "nema",
+  "n": 20
+ },
+ "scan-virus": {
+  "scene": "mumps",
+  "n": 16
+ },
+ "sepsis": {
+  "scene": "common",
+  "n": 9
+ },
+ "short-qa": {
+  "scene": "je",
+  "n": 16
+ },
+ "typhoid": {
+  "scene": "signs",
+  "n": 8
+ }
+}

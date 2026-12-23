@@ -37,8 +37,8 @@
     [[-62, 0], [62, 0]].forEach(function (d) { S('ellipse', { cx: cx + d[0], cy: cy + d[1], rx: 30, ry: 22, fill: 'var(--gm)' }, B); });
     [[-22, 22], [22, 22]].forEach(function (d) { S('ellipse', { cx: cx + d[0], cy: cy + d[1], rx: 18, ry: 22, fill: 'var(--gm)' }, B); });
     var inf = S('g', null, g);
-    S('path', { d: 'M' + (cx - 166) + ',' + (cy - 10) + ' C' + (cx - 166) + ',' + (cy - 146) + ' ' + (cx + 166) + ',' + (cy - 146) + ' ' + (cx + 166) + ',' + (cy - 10), fill: 'none', stroke: '#e2384f', 'stroke-width': 9, 'stroke-opacity': .55 }, inf);
-    [[-62, 0, 30, 22], [62, 0, 30, 22], [-22, 22, 18, 22], [22, 22, 18, 22]].forEach(function (d) { S('ellipse', { cx: cx + d[0], cy: cy + d[1], rx: d[2], ry: d[3], fill: '#e2384f', 'fill-opacity': .5 }, inf); });
+    S('path', { d: 'M' + (cx - 166) + ',' + (cy - 10) + ' C' + (cx - 166) + ',' + (cy - 146) + ' ' + (cx + 166) + ',' + (cy - 146) + ' ' + (cx + 166) + ',' + (cy - 10), fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 9, 'stroke-opacity': .55 }, inf);
+    [[-62, 0, 30, 22], [62, 0, 30, 22], [-22, 22, 18, 22], [22, 22, 18, 22]].forEach(function (d) { S('ellipse', { cx: cx + d[0], cy: cy + d[1], rx: d[2], ry: d[3], fill: 'var(--lesion)', 'fill-opacity': .5 }, inf); });
     K.text(g, cx, cy + 140, '大脑皮质、基底核、丘脑（视丘）最重；脊髓最轻', { size: 14, bold: true, anchor: 'middle', color: C.red });
     q.show(inf, 800);
     var L = [
@@ -185,7 +185,7 @@
         ['病原', '—', '脑膜炎奈瑟菌（瘀点涂片）', '结核分枝杆菌', '乙脑 IgM（3–4 天出现）', '灌肠粪检大量脓细胞']
       ],
       hcolor: function (ci) { return ['', 'var(--ok)', 'var(--lesion)', 'var(--sym)', 'var(--stt)', 'var(--cn)'][ci] || null; },
-      color: function (ri, ci, t) { return /↓/.test(t) ? '#3f86d8' : /↑/.test(t) ? 'var(--lesion)' : null; }
+      color: function (ri, ci, t) { return /↓/.test(t) ? 'var(--stt)' : /↑/.test(t) ? 'var(--lesion)' : null; }
     });
     gr.rows.forEach(function (r, i) { q.show(r, 300 + i * 500); });
     gr.cols.forEach(function (c) { q.show(c, 300); });

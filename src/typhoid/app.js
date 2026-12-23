@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, C = K.C;
-  var BUG = '#8e63d6';
+  var BUG = 'var(--cn)';
 
   /* ---------- 1 发病机制：两次菌血症 ---------- */
   function dPath(g, q) {
@@ -18,7 +18,7 @@
     for (var i = 0; i < boxes.length - 1; i++) arrows.push(K.link(g, boxes[i], boxes[i + 1], { color: 'var(--mut)', w: 2 }));
     var pts = boxes.map(function (b) { return [b.cx, b.cy]; });
     var d = 'M' + pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' L');
-    var fl = K.flow(g, d, 9, { color: BUG, r: 4, period: 12000 });
+    var fl = K.flow(g, d, 9, { color: BUG, r: 4.6, period: 12000, under: true, limit: function (t) { return (t - 900) / 8100; } });
     boxes.forEach(function (b, i) { q.show(b, 300 + i * 900); });
     arrows.forEach(function (a, i) { q.show(a, 750 + i * 900); });
     var c1 = K.card(g, 40, 410, 430, 0, '内毒素 → 典型中毒表现', '伤寒沙门菌释放脂多糖内毒素，激活单核巨噬细胞释放 IL-1、TNF → 持续发热、表情淡漠、相对缓脉、休克、白细胞减少', { color: C.red, size: 13.5 });
@@ -30,10 +30,10 @@
   /* ---------- 2 回肠集合淋巴结四期病变 ---------- */
   function wall(g, x, y, w) {
     var G = S('g', null, g);
-    S('rect', { x: x, y: y, width: w, height: 26, fill: '#f0b9b4', stroke: '#c27a73' }, G);          // 黏膜
-    S('rect', { x: x, y: y + 26, width: w, height: 34, fill: '#f6dfcf', stroke: '#d3b49c' }, G);       // 黏膜下层
-    S('rect', { x: x, y: y + 60, width: w, height: 30, fill: '#d98a7c', stroke: '#b5655a' }, G);       // 肌层
-    S('rect', { x: x, y: y + 90, width: w, height: 6, fill: '#fff4ea', stroke: '#c9a993' }, G);        // 浆膜
+    S('rect', { x: x, y: y, width: w, height: 26, fill: 'var(--muc)', stroke: 'var(--muc-edge)' }, G);          // 黏膜
+    S('rect', { x: x, y: y + 26, width: w, height: 34, fill: 'var(--sub)', stroke: 'var(--sub-edge)' }, G);       // 黏膜下层
+    S('rect', { x: x, y: y + 60, width: w, height: 30, fill: 'var(--mus)', stroke: 'var(--mus-edge)' }, G);       // 肌层
+    S('rect', { x: x, y: y + 90, width: w, height: 6, fill: 'var(--ser)', stroke: 'var(--sub-edge)' }, G);        // 浆膜
     S('circle', { cx: x + w / 2 + 26, cy: y + 44, r: 5, fill: '#c0392b', stroke: '#7d1f16' }, G);     // 小血管
     return G;
   }
@@ -54,9 +54,9 @@
       K.text(G, x + 14, 112, s[1], { size: 17, bold: true });
       wall(G, x + 10, Y + 40, PW - 20);
       var cx = x + PW / 2, top = Y + 40;
-      if (i === 0) S('path', { d: 'M' + (cx - 46) + ',' + top + ' C' + (cx - 40) + ',' + (top - 34) + ' ' + (cx + 40) + ',' + (top - 34) + ' ' + (cx + 46) + ',' + top + ' L' + (cx + 40) + ',' + (top + 40) + ' L' + (cx - 40) + ',' + (top + 40) + ' Z', fill: '#e7b7c9', stroke: '#a3557a', 'stroke-width': 1.4 }, G);
+      if (i === 0) S('path', { d: 'M' + (cx - 46) + ',' + top + ' C' + (cx - 40) + ',' + (top - 34) + ' ' + (cx + 40) + ',' + (top - 34) + ' ' + (cx + 46) + ',' + top + ' L' + (cx + 40) + ',' + (top + 40) + ' L' + (cx - 40) + ',' + (top + 40) + ' Z', fill: 'var(--lym)', stroke: '#a3557a', 'stroke-width': 1.4 }, G);
       if (i === 1) {
-        S('path', { d: 'M' + (cx - 46) + ',' + top + ' C' + (cx - 40) + ',' + (top - 30) + ' ' + (cx + 40) + ',' + (top - 30) + ' ' + (cx + 46) + ',' + top + ' L' + (cx + 40) + ',' + (top + 40) + ' L' + (cx - 40) + ',' + (top + 40) + ' Z', fill: '#e7b7c9', stroke: '#a3557a', 'stroke-width': 1.4 }, G);
+        S('path', { d: 'M' + (cx - 46) + ',' + top + ' C' + (cx - 40) + ',' + (top - 30) + ' ' + (cx + 40) + ',' + (top - 30) + ' ' + (cx + 46) + ',' + top + ' L' + (cx + 40) + ',' + (top + 40) + ' L' + (cx - 40) + ',' + (top + 40) + ' Z', fill: 'var(--lym)', stroke: '#a3557a', 'stroke-width': 1.4 }, G);
         S('path', { d: Sh.smooth([[cx - 30, top - 10], [cx - 10, top - 22], [cx + 18, top - 20], [cx + 30, top - 6], [cx + 10, top + 6], [cx - 20, top + 4]], true), fill: '#8a6a2f', stroke: '#5a4318' }, G);
       }
       if (i === 2) {
@@ -65,7 +65,7 @@
         [[cx + 22, top + 52], [cx + 30, top + 66], [cx + 14, top + 76]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 3.2, fill: '#c0392b' }, bl); });
         q.show(bl, 5200);
       }
-      if (i === 3) S('path', { d: 'M' + (cx - 40) + ',' + top + ' C' + (cx - 30) + ',' + (top + 10) + ' ' + (cx + 30) + ',' + (top + 10) + ' ' + (cx + 40) + ',' + top + ' Z', fill: '#f3c9c4', stroke: '#c27a73', 'stroke-width': 1.2 }, G);
+      if (i === 3) S('path', { d: 'M' + (cx - 40) + ',' + top + ' C' + (cx - 30) + ',' + (top + 10) + ' ' + (cx + 30) + ',' + (top + 10) + ' ' + (cx + 40) + ',' + top + ' Z', fill: 'var(--muc)', stroke: 'var(--muc-edge)', 'stroke-width': 1.2 }, G);
       K.text(G, cx, Y + 160, s[2], { size: 14, anchor: 'middle', cls: 't-mut' });
       return G;
     });
@@ -76,7 +76,7 @@
     K.text(risk, rx + PW / 2, Y + 208, '穿透肌层、浆膜 → 肠穿孔', { size: 13.5, bold: true, color: C.red, anchor: 'middle' });
     // 溃疡俯视：长轴与肠管长轴平行
     var top = S('g', null, g), ty = 356;
-    S('rect', { x: rx + 16, y: ty, width: PW - 32, height: 42, rx: 21, fill: '#f0b9b4', stroke: '#c27a73' }, top);
+    S('rect', { x: rx + 16, y: ty, width: PW - 32, height: 42, rx: 21, fill: 'var(--muc)', stroke: 'var(--muc-edge)' }, top);
     S('ellipse', { cx: rx + PW / 2, cy: ty + 21, rx: 44, ry: 11, fill: 'var(--pan)', stroke: '#a3557a', 'stroke-width': 1.5 }, top);
     K.arrow(top, rx + 22, ty + 52, rx + PW - 22, ty + 52, { color: C.mut, w: 1.6 });
     K.text(top, rx + PW / 2, ty + 72, '俯视：溃疡长轴与肠管长轴平行', { size: 12, anchor: 'middle', cls: 't-mut' });
@@ -147,7 +147,7 @@
       P.mark('chest', 'rose', { n: 5, r: 20, seed: 7, label: '玫瑰疹 <10 个', lx: 92, ly: 98, color: C.pink }),
       P.mark('abd', 'rose', { n: 3, r: 14, seed: 9 }),
       P.mark('ruq', 'organ', { rx: 15, ry: 9, color: '#9b3b2f', lc: C.red, label: '肝大（轻度）', lx: -100, ly: 136 }),
-      P.mark('luq', 'organ', { rx: 12, ry: 8, color: '#6d4aa8', lc: C.purple, label: '脾大（轻度）', lx: 92, ly: 150 }),
+      P.mark('luq', 'organ', { rx: 12, ry: 8, color: 'var(--cn)', lc: C.purple, label: '脾大（轻度）', lx: 92, ly: 150 }),
       P.mark('rlq', 'pain', { label: '右下腹深压痛', lx: -100, ly: 196 })
     ];
     M.forEach(function (m, i) { q.show(m, 600 + i * 1200); });

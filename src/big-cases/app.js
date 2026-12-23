@@ -397,10 +397,13 @@
     var M = {}, c = S('g', { transform: 'translate(4,18) scale(.86)' }, G), seg = {};
     capt(G, '病变部位与粪便镜检');
     var P = { ileum: 'M120,196 C100,198 78,198 58,194', cecum: 'M44,206 C30,206 26,190 30,176', asc: 'M30,176 L30,58', trans: 'M30,58 C30,30 60,26 130,30 C200,26 236,30 236,58', desc: 'M236,58 L236,168', sig: 'M236,168 C236,206 206,214 186,198 C168,184 150,190 146,206', rect: 'M146,206 L146,252' };
+    var OUT = S('g', null, c), MID = S('g', null, c), TOP = S('g', { 'pointer-events': 'none' }, c);
     Object.keys(P).forEach(function (k) {
-      var w = k === 'ileum' ? 13 : 25;
-      S('path', { d: P[k], fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': w, 'stroke-linecap': 'round' }, c);
-      seg[k] = S('path', { d: P[k], fill: 'none', stroke: '#f3d3bf', 'stroke-width': w - 3, 'stroke-linecap': 'round' }, c);
+      var w = k === 'ileum' ? 10 : 22, a = { d: P[k], fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+      S('path', Object.assign({ stroke: 'var(--mus-edge)', 'stroke-width': w + 3.4 }, a), OUT);
+      seg[k] = S('path', Object.assign({ stroke: 'var(--gut)', 'stroke-width': w }, a), MID);
+      if (k !== 'ileum') S('path', { d: P[k], fill: 'none', stroke: 'var(--mus-edge)', 'stroke-opacity': .5, 'stroke-width': w - 1, 'stroke-dasharray': '1.5 14', 'stroke-dashoffset': -7 }, TOP);
+      S('path', Object.assign({ stroke: '#fff', 'stroke-opacity': .2, 'stroke-width': w * .3 }, a), TOP);
     });
     add(M, 3, function () { ['sig', 'rect'].forEach(function (k) { seg[k].setAttribute('stroke', '#e0605a'); }); });
     add(M, 3, K.text(G, 124, 116, '乙状结肠、直肠', { size: 13, bold: true, color: C.red, anchor: 'middle' }));
@@ -491,7 +494,7 @@
     add(M, 2, P.mark('head', 'pain', { label: '头痛', lx: -48, ly: 36, color: C.red, size: 12 }));
     add(M, 2, P.mark('waistR', 'pain', { label: '腰痛', lx: -58, ly: 186, color: C.red, size: 12 }));
     var fl = S('g', null, G);
-    [['face', 24, 20], ['neck', 12, 10], ['chestU', 36, 16]].forEach(function (f) { var a = P.at(f[0]); S('ellipse', { cx: a[0], cy: a[1], rx: f[1] * .7, ry: f[2] * .7, fill: '#e2384f', 'fill-opacity': .42 }, fl); });
+    [['face', 24, 20], ['neck', 12, 10], ['chestU', 36, 16]].forEach(function (f) { var a = P.at(f[0]); S('ellipse', { cx: a[0], cy: a[1], rx: f[1] * .7, ry: f[2] * .7, fill: 'var(--lesion)', 'fill-opacity': .42 }, fl); });
     add(M, 3, fl); add(M, 3, K.text(G, 126, 62, '三红', { size: 12, bold: true, color: C.red }));
     add(M, 4, P.mark('axL', 'pete', { n: 18, r: 10, sy: 1.6, label: '条索样出血点', lx: 78, ly: 98, color: C.red, size: 12 }));
     var ch = K.chart(G, {

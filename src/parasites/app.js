@@ -141,12 +141,12 @@
     for (var i = 0; i < 60; i++) {
       var a = i * 2.4, r = 70 + (i % 5) * 16, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.85;
       var eo = i % 3 === 0;
-      cells.push(S('circle', { cx: x, cy: y, r: eo ? 9 : 8, fill: eo ? '#f3a6a0' : '#cdb7e8', stroke: eo ? '#c0392b' : '#6d4aa8', 'stroke-width': 1, opacity: 0 }, G));
+      cells.push(S('circle', { cx: x, cy: y, r: eo ? 9 : 8, fill: eo ? '#f3a6a0' : '#cdb7e8', stroke: eo ? '#c0392b' : 'var(--cn)', 'stroke-width': 1, opacity: 0 }, G));
     }
     S('ellipse', { cx: cx, cy: cy, rx: 34, ry: 24, fill: '#e9d9a6', stroke: '#8a6a2f', 'stroke-width': 2 }, G);
     S('path', { d: 'M' + (cx + 30) + ',' + (cy - 10) + ' l12,-8', stroke: '#8a6a2f', 'stroke-width': 3 }, G);
     var rays = S('g', null, g);
-    for (i = 0; i < 16; i++) { var b = i / 16 * 6.283; S('line', { x1: cx + Math.cos(b) * 36, y1: cy + Math.sin(b) * 26, x2: cx + Math.cos(b) * 52, y2: cy + Math.sin(b) * 38, stroke: '#e2384f', 'stroke-width': 2.5 }, rays); }
+    for (i = 0; i < 16; i++) { var b = i / 16 * 6.283; S('line', { x1: cx + Math.cos(b) * 36, y1: cy + Math.sin(b) * 26, x2: cx + Math.cos(b) * 52, y2: cy + Math.sin(b) * 38, stroke: 'var(--lesion)', 'stroke-width': 2.5 }, rays); }
     var fib = S('ellipse', { cx: cx, cy: cy, rx: 160, ry: 140, fill: 'none', stroke: '#9aa7ad', 'stroke-width': 10, 'stroke-dasharray': '18 8', opacity: 0 }, g);
     K.text(g, cx, cy + 4, '虫卵', { size: 13, bold: true, anchor: 'middle', color: '#5a4318' });
     var l1 = K.text(g, cx, 448, '可溶性虫卵抗原 → T 细胞致敏 → 巨噬细胞、嗜酸性粒细胞聚集', { size: 13, anchor: 'middle', bold: true, color: C.purple });
@@ -176,7 +176,7 @@
     var M = [
       P.mark('calfR', 'rose', { n: 8, r: 12, seed: 4, label: '尾蚴性皮炎：蚤咬样红色皮损', lx: -40, ly: 300, color: C.red }),
       P.mark('ruq', 'organ', { rx: 20, ry: 10, color: '#9b3b2f', lc: C.red, label: '肝大压痛（>90%，左叶显著）', lx: 96, ly: 130 }),
-      P.mark('luq', 'organ', { rx: 10, ry: 7, color: '#6d4aa8', lc: C.purple, label: '半数轻度脾大', lx: 96, ly: 160 }),
+      P.mark('luq', 'organ', { rx: 10, ry: 7, color: 'var(--cn)', lc: C.purple, label: '半数轻度脾大', lx: 96, ly: 160 }),
       P.mark('chest', 'ring', { r: 16, color: C.blue, dash: '4 3', label: '咳嗽、气喘（2 周内）', lx: -84, ly: 100 })
     ];
     M.forEach(function (m, i) { q.show(m, 600 + i * 800); });

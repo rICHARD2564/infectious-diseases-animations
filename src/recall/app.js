@@ -160,7 +160,7 @@
       traps: [[2, '烧瓶样溃疡是阿米巴痢疾，溃疡间黏膜正常。'], [0, '回肠下段集合淋巴结是伤寒。'], [3, '霍乱弧菌不侵入黏膜，靠肠毒素致病。'], [4, '肠结核。']],
       key: '菌痢：乙状结肠、直肠，弥漫、表浅、假膜、地图状', ref: ['第五章 · 细菌性痢疾', 186], dh: 200,
       draw: function (g) {
-        function ulcer(x, title, sub, d, color) { var G = S('g', null, g); S('rect', { x: x, y: 60, width: 126, height: 62, fill: '#f3d3bf', stroke: 'var(--skin-edge)' }, G); S('rect', { x: x, y: 98, width: 126, height: 24, fill: '#e2ab92' }, G); S('path', { d: d, fill: '#7a2f2f' }, G); K.text(G, x + 63, 24, title, { size: 14, bold: true, anchor: 'middle', color: color }); K.text(G, x + 63, 44, sub, { size: 12, anchor: 'middle', cls: 't-mut' }); return G; }
+        function ulcer(x, title, sub, d, color) { var G = S('g', null, g); S('rect', { x: x, y: 60, width: 126, height: 62, fill: 'var(--gut)', stroke: 'var(--skin-edge)' }, G); S('rect', { x: x, y: 98, width: 126, height: 24, fill: 'var(--mus)' }, G); S('path', { d: d, fill: 'var(--ulc)' }, G); K.text(G, x + 63, 24, title, { size: 14, bold: true, anchor: 'middle', color: color }); K.text(G, x + 63, 44, sub, { size: 12, anchor: 'middle', cls: 't-mut' }); return G; }
         return seq([
           ulcer(0, '菌痢', '乙状结肠、直肠', 'M8,60 q10,14 24,8 t28,6 t26,-4 t28,-10 Z', C.green), ulcer(148, '阿米巴', '盲肠、升结肠', 'M203,60 L200,74 C172,84 172,112 211,112 C250,112 250,84 222,74 L219,60 Z', C.red), ulcer(296, '伤寒', '回肠下段', 'M326,60 L330,92 L386,92 L392,60 Z', C.amber),
           K.text(g, 63, 144, '浅、弥漫、地图状', { size: 12.5, anchor: 'middle', bold: true }), K.text(g, 211, 144, '口小底大、烧瓶样', { size: 12.5, anchor: 'middle', bold: true }), K.text(g, 359, 144, '与肠长轴平行', { size: 12.5, anchor: 'middle', bold: true })], 360); } },

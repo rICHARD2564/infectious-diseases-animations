@@ -14,9 +14,9 @@
     var F = S('g', null, g);
     S('ellipse', { cx: 108, cy: 72, rx: 50, ry: 17, fill: K.mix('#d4a017', 22), stroke: '#b8860b', 'stroke-width': 1.4 }, F);
     K.text(F, 108, 77, '局部病灶', { size: 12.5, bold: true, anchor: 'middle', color: C.amber });
-    var lg = K.legend(g, 250, 78, [['#8e63d6', '病原菌', 'dot'], ['#e0a526', '毒素', 'dot']], { size: 12 });
-    var bac0 = K.flow(g, 'M108,89 C110,100 128,125 160,125 L300,125', 6, { color: '#8e63d6', r: 4.2, period: 2200, fade: true });
-    var bac = K.flow(g, 'M108,89 C110,100 128,125 160,125 L505,125', 16, { color: '#8e63d6', r: 4.2, period: 4200 });
+    var lg = K.legend(g, 250, 78, [['var(--cn)', '病原菌', 'dot'], ['#e0a526', '毒素', 'dot']], { size: 12 });
+    var bac0 = K.flow(g, 'M108,89 C110,100 128,125 160,125 L300,125', 6, { color: 'var(--cn)', r: 4.2, period: 2200, fade: true });
+    var bac = K.flow(g, 'M108,89 C110,100 128,125 160,125 L505,125', 16, { color: 'var(--cn)', r: 4.2, period: 4200 });
     var tox = K.flow(g, 'M140,86 C160,96 180,113 210,113 L505,113', 12, { color: '#e0a526', r: 2.8, period: 3000 });
     var clr = K.text(g, 312, 130, '被清除', { size: 12.5, bold: true, color: C.green });
     var MG = S('g', null, g);
@@ -75,7 +75,7 @@
       P.mark('armL', 'flush', { rx: 8, ry: 6, op: .6 }),
       P.mark('chestL', 'ring', { r: 10, color: C.amber, dash: '3 2' })
     ];
-    var liver = P.mark('ruq', 'organ', { rx: 18, ry: 9, color: '#9b3b2f' }), spleen = P.mark('luq', 'organ', { rx: 9, ry: 6, color: '#6d4aa8' });
+    var liver = P.mark('ruq', 'organ', { rx: 18, ry: 9, color: '#9b3b2f' }), spleen = P.mark('luq', 'organ', { rx: 9, ry: 6, color: 'var(--cn)' });
     mk[3].appendChild(liver); mk[3].appendChild(spleen);
     var bone = P.mark('calfL', 'ring', { r: 9, color: C.amber, dash: '3 2' });
     mk[5].appendChild(bone);

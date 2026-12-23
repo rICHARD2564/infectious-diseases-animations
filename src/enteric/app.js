@@ -15,14 +15,18 @@
       sig: 'M236,168 C236,206 206,214 186,198 C168,184 150,190 146,206',
       rect: 'M146,206 L146,252'
     };
+    var OUT = S('g', null, G), MID = S('g', null, G), TOP = S('g', { 'pointer-events': 'none' }, G);
     Object.keys(P).forEach(function (k) {
-      S('path', { d: P[k], fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': k === 'ileum' ? 13 : 25, 'stroke-linecap': 'round' }, G);
-      seg[k] = S('path', { d: P[k], fill: 'none', stroke: k === 'ileum' ? '#f0c9b2' : '#f3d3bf', 'stroke-width': k === 'ileum' ? 10 : 22, 'stroke-linecap': 'round' }, G);
+      var w = k === 'ileum' ? 10 : 22, a = { d: P[k], fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+      S('path', Object.assign({ stroke: 'var(--mus-edge)', 'stroke-width': w + 3.4 }, a), OUT);
+      seg[k] = S('path', Object.assign({ stroke: 'var(--gut)', 'stroke-width': w }, a), MID);
+      if (k !== 'ileum') S('path', { d: P[k], fill: 'none', stroke: 'var(--mus-edge)', 'stroke-opacity': .5, 'stroke-width': w - 1, 'stroke-dasharray': '1.5 14', 'stroke-dashoffset': -7 }, TOP);
+      S('path', Object.assign({ stroke: '#fff', 'stroke-opacity': .2, 'stroke-width': w * .3 }, a), TOP);
     });
-    T(G, 6, 120, '升', { 'font-size': 13, class: 't-mut' }); T(G, 248, 120, '降', { 'font-size': 13, class: 't-mut' });
-    T(G, 120, 18, '横结肠', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
-    T(G, 4, 222, '盲肠', { 'font-size': 13, class: 't-mut' }); T(G, 196, 236, '乙状', { 'font-size': 13, class: 't-mut' });
-    T(G, 156, 262, '直肠', { 'font-size': 13, class: 't-mut' }); T(G, 72, 186, '回肠末段', { 'font-size': 12, class: 't-mut' });
+    T(G, 11, 120, '升', { 'font-size': 13, 'text-anchor': 'end', class: 't-mut' }); T(G, 255, 120, '降', { 'font-size': 13, class: 't-mut' });
+    T(G, 133, 6, '横结肠', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
+    T(G, 34, 236, '盲肠', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' }); T(G, 212, 238, '乙状', { 'font-size': 13, class: 't-mut' });
+    T(G, 168, 254, '直肠', { 'font-size': 13, class: 't-mut' }); T(G, 72, 186, '回肠末段', { 'font-size': 12, class: 't-mut' });
     seg.g = G;
     seg.hl = function (keys, color) { keys.forEach(function (k) { seg[k].setAttribute('stroke', color); }); };
     return seg;
@@ -39,15 +43,15 @@
     var X = 400, Y = 70, G = S('g', null, g);
     S('rect', { x: X, y: Y, width: 536, height: 226, rx: 12, class: 'pc' }, G);
     K.text(G, X + 16, Y + 26, '黏膜里发生了什么', { size: 15, bold: true });
-    for (var i = 0; i < 10; i++) S('rect', { x: X + 26 + i * 50, y: Y + 70, width: 46, height: 56, rx: 6, fill: '#f0b9b4', stroke: '#c27a73' }, G);
-    S('rect', { x: X + 26, y: Y + 128, width: 496, height: 54, fill: '#f6dfcf', stroke: '#d3b49c' }, G);
-    K.text(G, X + 514, Y + 92, '上皮', { size: 12.5, bold: true, color: '#5a2f2a', anchor: 'end' });
-    K.text(G, X + 514, Y + 176, '固有层', { size: 12.5, bold: true, color: '#5a3a2a', anchor: 'end' });
+    for (var i = 0; i < 10; i++) S('rect', { x: X + 26 + i * 50, y: Y + 70, width: 46, height: 56, rx: 6, fill: 'var(--muc)', stroke: 'var(--muc-edge)' }, G);
+    S('rect', { x: X + 26, y: Y + 128, width: 496, height: 54, fill: 'var(--sub)', stroke: 'var(--sub-edge)' }, G);
+    K.text(G, X + 514, Y + 92, '上皮', { size: 12.5, bold: true, color: 'var(--ink)', anchor: 'end' });
+    K.text(G, X + 514, Y + 176, '固有层', { size: 12.5, bold: true, color: 'var(--ink)', anchor: 'end' });
     var bugs = [];
-    for (i = 0; i < 7; i++) bugs.push(K.bug(G, X + 60 + i * 66, Y + 50, 'rod', { color: '#8e63d6' }));
+    for (i = 0; i < 7; i++) bugs.push(K.bug(G, X + 60 + i * 66, Y + 50, 'rod', { color: 'var(--cn)' }));
     var neut = S('g', { opacity: 0 }, G);
-    for (i = 0; i < 9; i++) { S('circle', { cx: X + 60 + i * 52, cy: Y + 156 + (i % 2) * 10, r: 7, fill: '#e8d7f5', stroke: '#8e63d6' }, neut); S('circle', { cx: X + 58 + i * 52, cy: Y + 155 + (i % 2) * 10, r: 2.4, fill: '#6d4aa8' }, neut); }
-    var ulcer = S('path', { d: 'M' + (X + 176) + ',' + (Y + 70) + ' C' + (X + 196) + ',' + (Y + 108) + ' ' + (X + 300) + ',' + (Y + 108) + ' ' + (X + 320) + ',' + (Y + 70) + ' Z', fill: '#7a3b3b', opacity: 0 }, G);
+    for (i = 0; i < 9; i++) { S('circle', { cx: X + 60 + i * 52, cy: Y + 156 + (i % 2) * 10, r: 7, fill: '#e8d7f5', stroke: 'var(--cn)' }, neut); S('circle', { cx: X + 58 + i * 52, cy: Y + 155 + (i % 2) * 10, r: 2.4, fill: 'var(--cn)' }, neut); }
+    var ulcer = S('path', { d: 'M' + (X + 176) + ',' + (Y + 70) + ' C' + (X + 196) + ',' + (Y + 108) + ' ' + (X + 300) + ',' + (Y + 108) + ' ' + (X + 320) + ',' + (Y + 70) + ' Z', fill: 'var(--ulc)', opacity: 0 }, G);
     var pm = K.text(G, X + 248, Y + 210, '纤维素 + 坏死组织 + 炎细胞 → 假膜，脱落后成“地图状”浅溃疡', { size: 13, anchor: 'middle', bold: true, color: C.red });
     pm.setAttribute('opacity', 0);
     q.at(2200, function () { Sh.fade(neut, 1, 500); });
@@ -113,11 +117,11 @@
     K.text(g, 370, 302, '阿米巴：盲肠、升结肠', { size: 14, bold: true, color: C.warn, anchor: 'middle' });
     // 溃疡形态
     var u = S('g', null, g);
-    S('rect', { x: 40, y: 330, width: 200, height: 70, fill: '#f6dfcf', stroke: '#d3b49c' }, u); S('rect', { x: 40, y: 330, width: 200, height: 20, fill: '#f0b9b4', stroke: '#c27a73' }, u);
-    S('path', { d: 'M70,330 C80,344 110,344 120,330 Z M140,330 C146,340 170,342 186,330 Z', fill: '#7a3b3b' }, u);
+    S('rect', { x: 40, y: 330, width: 200, height: 70, fill: 'var(--sub)', stroke: 'var(--sub-edge)' }, u); S('rect', { x: 40, y: 330, width: 200, height: 20, fill: 'var(--muc)', stroke: 'var(--muc-edge)' }, u);
+    S('path', { d: 'M70,330 C80,344 110,344 120,330 Z M140,330 C146,340 170,342 186,330 Z', fill: 'var(--ulc)' }, u);
     K.text(u, 140, 420, '浅表、地图状溃疡 + 假膜', { size: 13, anchor: 'middle', cls: 't-mut' });
-    S('rect', { x: 270, y: 330, width: 200, height: 70, fill: '#f6dfcf', stroke: '#d3b49c' }, u); S('rect', { x: 270, y: 330, width: 200, height: 20, fill: '#f0b9b4', stroke: '#c27a73' }, u);
-    S('path', { d: 'M360,330 L364,346 C340,356 336,388 370,392 C404,388 400,356 376,346 L380,330 Z', fill: '#7a3b3b' }, u);
+    S('rect', { x: 270, y: 330, width: 200, height: 70, fill: 'var(--sub)', stroke: 'var(--sub-edge)' }, u); S('rect', { x: 270, y: 330, width: 200, height: 20, fill: 'var(--muc)', stroke: 'var(--muc-edge)' }, u);
+    S('path', { d: 'M360,330 L364,346 C340,356 336,388 370,392 C404,388 400,356 376,346 L380,330 Z', fill: 'var(--ulc)' }, u);
     K.text(u, 370, 420, '口小底大的烧瓶样溃疡', { size: 13, anchor: 'middle', cls: 't-mut' });
     q.show(u, 1200);
     var gr = K.grid(g, {
@@ -147,25 +151,25 @@
     var X = 140, Y = 150, W = 300, H = 250, G = S('g', null, g);
     S('rect', { x: 40, y: 64, width: 600, height: 72, rx: 10, fill: 'color-mix(in srgb,#5fb0ff 14%,var(--pan))', stroke: 'var(--line)' }, G);
     K.text(G, 56, 88, '肠腔（小肠上段）', { size: 13, cls: 't-mut' });
-    S('rect', { x: X, y: Y, width: W, height: H, rx: 18, fill: '#f3d9c8', stroke: '#c49379', 'stroke-width': 1.5 }, G);
-    var DK = '#3a2a20';
-    for (var i = 0; i < 14; i++) S('rect', { x: X + 8 + i * 21, y: Y - 14, width: 12, height: 16, rx: 6, fill: '#f3d9c8', stroke: '#c49379' }, G);
-    S('ellipse', { cx: X + 150, cy: Y + 196, rx: 34, ry: 24, fill: '#d7a98f', stroke: '#9c6d55' }, G);
+    S('rect', { x: X, y: Y, width: W, height: H, rx: 18, fill: 'var(--cell)', stroke: 'var(--cell-edge)', 'stroke-width': 1.5 }, G);
+    var DK = 'var(--ink)';
+    for (var i = 0; i < 14; i++) S('rect', { x: X + 8 + i * 21, y: Y - 14, width: 12, height: 16, rx: 6, fill: 'var(--cell)', stroke: 'var(--cell-edge)' }, G);
+    S('ellipse', { cx: X + 150, cy: Y + 196, rx: 34, ry: 24, fill: 'var(--lym)', stroke: 'var(--cell-edge)' }, G);
     K.text(G, X + 150, Y + 201, '核', { size: 12, anchor: 'middle', color: DK });
     K.text(G, X + W + 10, Y + 232, '隐窝细胞', { size: 13, cls: 't-mut' });
     // 毒素 A-B5
     var tox = S('g', null, g);
-    for (i = 0; i < 5; i++) S('circle', { cx: 290 + i * 13, cy: 120, r: 7, fill: '#5fb0ff', stroke: '#2b6fc4' }, tox);
+    for (i = 0; i < 5; i++) S('circle', { cx: 290 + i * 13, cy: 120, r: 7, fill: '#5fb0ff', stroke: 'var(--stt)' }, tox);
     S('circle', { cx: 316, cy: 104, r: 9, fill: '#e0605a', stroke: C.deep }, tox);
     var tl = K.text(g, 56, 112, '霍乱肠毒素 CT', { size: 13.5, bold: true, color: C.red }); var tl2 = K.text(g, 56, 130, '1 个 A（毒性）+ 5 个 B（结合）', { size: 12.5, cls: 't-mut' });
-    var recp = K.text(g, X + 18, Y + 26, 'B 亚单位结合神经节苷脂 GM1', { size: 13, color: '#1f5f9f', bold: true });
+    var recp = K.text(g, X + 18, Y + 26, 'B 亚单位结合神经节苷脂 GM1', { size: 13, color: 'var(--stt)', bold: true });
     var steps = [
       [Y + 64, 'A1 进入细胞：使 Gs 蛋白（GTP 酶）失活'], [Y + 94, '→ 腺苷环化酶持续活化'], [Y + 124, '→ ATP 不断变成 cAMP']
     ].map(function (s) { return K.text(g, X + 18, s[0], s[1], { size: 13.5, bold: true, color: DK }); });
     var camp = S('g', null, g), cps = [];
-    for (i = 0; i < 16; i++) cps.push(S('circle', { cx: X + 40 + (i * 37) % 220, cy: Y + 150 + Math.floor(i / 6) * 10, r: 4, fill: '#bf7f0a', opacity: 0 }, camp));
+    for (i = 0; i < 16; i++) cps.push(S('circle', { cx: X + 40 + (i * 37) % 220, cy: Y + 150 + Math.floor(i / 6) * 10, r: 4, fill: 'var(--sym)', opacity: 0 }, camp));
     // 分泌与吸收
-    var cl = K.flow(g, 'M' + (X + 260) + ',' + (Y + 30) + ' L' + (X + 260) + ',' + (Y - 70), 6, { color: '#2b6fc4', r: 4.5, period: 1600 });
+    var cl = K.flow(g, 'M' + (X + 260) + ',' + (Y + 30) + ' L' + (X + 260) + ',' + (Y - 70), 6, { color: 'var(--stt)', r: 4.5, period: 1600 });
     var wt = K.flow(g, 'M' + (X + 286) + ',' + (Y + 30) + ' L' + (X + 286) + ',' + (Y - 70), 6, { color: '#5fb0ff', r: 6, period: 2000 });
     var sec = K.text(g, 452, 96, '分泌 Cl⁻、HCO₃⁻、水 ↑↑', { size: 13, bold: true, color: C.blue });
     var abs = K.text(g, 452, 122, '吸收 Na⁺、Cl⁻ ↓', { size: 13, bold: true, color: C.red });
