@@ -218,7 +218,7 @@
       key: '流行区旅居史 + 高热、全身痛（“断骨热”）+ 皮疹 + 白细胞、血小板双低 → 登革热',
       mix: '出血热：白细胞升高、有肾损害和五期经过、鼠接触史；登革热白细胞减少、伊蚊传播。',
       fig: function (F, q) {
-        H.chain(F, q, 44, [['🤒', '患者'], ['🦟', '伊蚊'], ['🧍', '易感者']], { size: 28 });
+        H.chain(F, q, 44, [['🤒', '患者'], ['mosqAe', '伊蚊'], ['🧍', '易感者']], { size: 28 });
         H.man(F, q, [['head', 'pain', { label: '头痛、眼眶痛', lx: 70, ly: 14, color: C.red }, 1600], ['face', 'flush', { rx: 22, ry: 18, op: .4 }, 1600], ['armR', 'pete', { r: 16, n: 22, label: '出血点、皮岛', lx: -84, ly: 160, color: C.red }, 2100], ['thighL', 'pete', { r: 18, n: 24 }, 2100], ['calfR', 'pain', { label: '骨骼肌肉痛', lx: -56, ly: 296, color: C.amber }, 2600], ['axL', 'node', { label: '淋巴结大', lx: 88, ly: 100, color: C.amber }, 3000]], { y: 122, s: .84 });
         H.foot(F, '白细胞 ↓　血小板 ↓　血细胞比容 ↑', C.purple);
       } },

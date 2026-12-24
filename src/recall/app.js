@@ -49,6 +49,38 @@
     return cs.map(function (c) { return c.g; });
   }
 
+  /* ---------- 管壁各层的组织学纹理：黏膜（隐窝）、黏膜下层（胶原、小血管）、肌层（内环外纵）、浆膜、尿路上皮、脂肪 ---------- */
+  function plLayer(g, kind, x, y, w, h, o) {
+    o = o || {}; var A = window.Atlas, mx = A.mx, DK = A.DK, id = 'gl' + (plLayer.n = (plLayer.n || 0) + 1), sd = Math.round(x * 3 + y * 7 + w) % 997 + 3, i, j, a = '', b = '', c = '', d = '', cx, cy;
+    function R() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; } R(); R(); function n(v) { return v.toFixed(1); }
+    function wave(yy, amp, len) { var s = 'M' + n(x - 6) + ',' + n(yy), k; for (k = x - 6; k < x + w + 6; k += len) s += ' q' + n(len / 4) + ',' + n(-amp) + ' ' + n(len / 2) + ',0 t' + n(len / 2) + ',0'; return s + ' '; }
+    var G = S('g', { class: 'flat' }, g); S('rect', { x: x, y: y, width: w, height: h }, S('clipPath', { id: id }, G)); var I = S('g', { 'clip-path': 'url(#' + id + ')' }, G), MU = 'var(--muc)', SU = o.c || 'var(--sub)', MS = 'var(--mus)', q = function (col) { S('rect', { x: x, y: y, width: w, height: h, fill: col }, I); };
+    if (kind === 'muc') {
+      q(MU); var st = Math.max(8, Math.min(17, h * .44)), dp = h * .7;
+      for (cx = x + st * .5; cx < x + w + st; cx += st) { var e = (R() - .5) * st * .14, z = dp * (.9 + R() * .16); a += 'M' + n(cx) + ',' + n(y - 1) + ' q' + n(e) + ',' + n(z * .5) + ' ' + n(e) + ',' + n(z) + ' '; b += 'M' + n(cx - st * .27) + ',' + n(y + 2) + ' q' + n(e) + ',' + n(z * .5) + ' ' + n(e) + ',' + n(z) + ' M' + n(cx + st * .27) + ',' + n(y + 2) + ' q' + n(e) + ',' + n(z * .5) + ' ' + n(e) + ',' + n(z) + ' '; }
+      A.line(I, a, mx(MU, 70, '#fff1ea'), st * .72); var t = A.line(I, b, '#5a2f5e', Math.max(1.3, st * .13), .85); t.setAttribute('stroke-dasharray', n(st * .16) + ' ' + n(st * .2)); t.setAttribute('stroke-linecap', 'butt'); A.line(I, a, mx(MU, 40, DK), Math.max(.8, st * .1), .75);
+      A.line(I, 'M' + x + ',' + (y + 1) + ' H' + (x + w), mx(MU, 62, '#fff1ea'), 2.6, .9); A.line(I, wave(y + h - 1.6, .8, 26), mx(MS, 70, DK), 2.2, .8);
+    } else if (kind === 'sub') {
+      q(SU); for (i = 0; i < Math.max(3, h / 5); i++) a += wave(y + (i + .5) * h / Math.max(3, h / 5) + (R() - .5) * 2, 1.4 + R() * 1.8, 22 + R() * 20); A.line(I, a, mx(SU, 66, DK), .9, .5); A.line(I, a, '#fff', .7, .22).setAttribute('transform', 'translate(0,1.4)');
+      for (i = 0; i < w * h / 1500 + 1; i++) { cx = x + 10 + R() * (w - 20); cy = y + h * (.3 + R() * .4); var r = Math.min(h * .24, 3 + R() * 3); if (o.skip && o.skip(cx, cy)) continue; if (i % 2) { S('ellipse', { cx: n(cx), cy: n(cy), rx: n(r * 1.5), ry: n(r * .86), fill: mx('var(--vein)', 72, DK), stroke: mx(SU, 50, DK), 'stroke-width': .9 }, I); } else { S('circle', { cx: n(cx), cy: n(cy), r: n(r), fill: mx('var(--blood)', 80, DK), stroke: mx('var(--blood)', 44, '#f2c9bb'), 'stroke-width': n(r * .42) }, I); } }
+    } else if (kind === 'mus') {
+      q(MS); var m = y + h * .58, sp = 4.4; for (cy = y + 3; cy < m - 1; cy += sp) for (cx = x + (Math.round((cy - y) / sp) % 2) * 5; cx < x + w; cx += 10.5) a += 'M' + n(cx + R() * 2) + ',' + n(cy + (R() - .5) * 1.4) + 'h' + n(4 + R() * 3); A.line(I, a, mx(MS, 62, DK), 2.3, .5); A.line(I, a, mx(MS, 60, '#ffd9c8'), .8, .42).setAttribute('transform', 'translate(-.4,-.9)');
+      for (cy = m + 3; cy < y + h; cy += 3.8) b += wave(cy, .7, 46 + R() * 20); A.line(I, b, mx(MS, 58, DK), 1.2, .5); A.line(I, wave(m, .7, 40), mx(SU, 60, MS), 2, .8);
+      for (i = 0; i < w / 70; i++) c += 'M' + n(x + 20 + i * 70 + R() * 20) + ',' + n(m) + 'h' + n(5 + R() * 5); A.line(I, c, '#d9b46a', 3.4, .85);
+    } else if (kind === 'ser') {
+      q('var(--ser)'); for (cx = x; cx < x + w; cx += 7) a += 'M' + n(cx + R() * 3) + ',' + n(y + h * (.3 + R() * .3)) + 'h' + n(3 + R() * 3); A.line(I, a, mx('var(--ser)', 60, DK), 1, .5); A.line(I, 'M' + x + ',' + (y + h - .8) + ' H' + (x + w), mx('var(--ser)', 60, '#fff'), 1.6, .8);
+    } else if (kind === 'uro') {   // 尿路上皮：几层细胞核，表面是大的伞细胞
+      q(MU); var rows = Math.max(3, Math.round(h / 6)); for (j = 0; j < rows; j++) for (cx = x + (j % 2) * 4 + 2; cx < x + w; cx += j ? 8 : 15) (j ? (a += 'M' + n(cx + R() * 2) + ',' + n(y + (j + .55) * h / rows + (R() - .5)) + 'h2.4 ') : (b += 'M' + n(cx + 4) + ',' + n(y + h / rows * .5) + 'h4 ')); A.line(I, a, '#5a2f5e', 2.6, .8); A.line(I, b, '#5a2f5e', 3, .75);
+      for (cx = x; cx < x + w; cx += 15) c += 'M' + n(cx) + ',' + n(y - 1) + 'v' + n(h / rows) + ' '; A.line(I, c, mx(MU, 58, DK), .9, .6); A.line(I, 'M' + x + ',' + (y + h - .6) + 'H' + (x + w), mx(MU, 48, DK), 1.4, .8);
+    } else if (kind === 'fat') {
+      var F = o.c || 'var(--fat)'; q(mx(F, 74, DK)); for (cy = y + 3; cy < y + h + 6; cy += 8.4) for (cx = x + (Math.round((cy - y) / 8.4) % 2) * 5; cx < x + w + 6; cx += 10) { var rr = 4.3 + R() * 1.1; a += 'M' + n(cx - rr) + ',' + n(cy) + 'a' + n(rr) + ',' + n(rr * .86) + ' 0 1 0 ' + n(rr * 2) + ',0a' + n(rr) + ',' + n(rr * .86) + ' 0 1 0 ' + n(-rr * 2) + ',0Z'; } S('path', { d: a, fill: F, stroke: mx(F, 58, DK), 'stroke-width': .8 }, I);
+    } else if (kind === 'lp') {   // 疏松结缔组织
+      q(SU); for (i = 0; i < 7; i++) a += wave(y + 4 + i * (h - 6) / 6.5, 2.6 + R() * 2, 40 + R() * 26); A.line(I, a, mx(SU, 70, DK), 1.1, .45); for (i = 0; i < w / 34; i++) b += 'M' + n(x + 12 + i * 34 + R() * 16) + ',' + n(y + 8 + R() * (h - 16)) + 'l6,' + n((R() - .5) * 3); A.line(I, b, '#6b4a7a', 2.8, .5);
+    }
+    if (o.edge !== false) { A.line(G, 'M' + x + ',' + y + ' H' + (x + w), mx(DK, 60, 'transparent'), 1, .3); } A.soft(I, 'M' + (x - 4) + ',' + (y + h) + ' H' + (x + w + 4), DK, Math.min(9, h * .3), .2, 2.4); return G;
+  }
+  // 溃疡、坏死腔：不整齐的边缘、坏死苔、内侧暗
+  function plUlcer(g, d, o) { o = o || {}; var A = window.Atlas; S('path', { d: d, fill: 'none', stroke: A.mx('var(--ulc)', 40, '#d6b87a'), 'stroke-width': 5, 'stroke-linejoin': 'round', class: 'flat' }, g); return A.solid(g, d, o.c || 'var(--ulc)', { ao: o.ao || 10, aoo: .6, rim: 1.4, sw: 1.2, edge: A.mx('#a3557a', 60, A.DK) }); }
   var ITEMS = [
     { id: 'jeroute', name: '乙脑的传播途径', short: '乙脑传播', group: '原题精选', kind: 'orig', src: ORI,
       q: '流行性乙型脑炎的传播途径是', o: ['呼吸道传播', '粪-口传播', '密切接触', '虫媒传播', '其他'], a: 3, tm: [0],
@@ -160,7 +192,7 @@
       traps: [[2, '烧瓶样溃疡是阿米巴痢疾，溃疡间黏膜正常。'], [0, '回肠下段集合淋巴结是伤寒。'], [3, '霍乱弧菌不侵入黏膜，靠肠毒素致病。'], [4, '肠结核。']],
       key: '菌痢：乙状结肠、直肠，弥漫、表浅、假膜、地图状', ref: ['第五章 · 细菌性痢疾', 186], dh: 200,
       draw: function (g) {
-        function ulcer(x, title, sub, d, color) { var G = S('g', null, g); S('rect', { x: x, y: 60, width: 126, height: 62, fill: 'var(--gut)', stroke: 'var(--skin-edge)' }, G); S('rect', { x: x, y: 98, width: 126, height: 24, fill: 'var(--mus)' }, G); S('path', { d: d, fill: 'var(--ulc)' }, G); K.text(G, x + 63, 24, title, { size: 14, bold: true, anchor: 'middle', color: color }); K.text(G, x + 63, 44, sub, { size: 12, anchor: 'middle', cls: 't-mut' }); return G; }
+        function ulcer(x, title, sub, d, color) { var G = S('g', null, g); plLayer(G, 'muc', x, 60, 126, 18); plLayer(G, 'sub', x, 78, 126, 22); plLayer(G, 'mus', x, 100, 126, 22); plUlcer(G, d); K.text(G, x + 63, 24, title, { size: 14, bold: true, anchor: 'middle', color: color }); K.text(G, x + 63, 44, sub, { size: 12, anchor: 'middle', cls: 't-mut' }); return G; }
         return seq([
           ulcer(0, '菌痢', '乙状结肠、直肠', 'M8,60 q10,14 24,8 t28,6 t26,-4 t28,-10 Z', C.green), ulcer(148, '阿米巴', '盲肠、升结肠', 'M203,60 L200,74 C172,84 172,112 211,112 C250,112 250,84 222,74 L219,60 Z', C.red), ulcer(296, '伤寒', '回肠下段', 'M326,60 L330,92 L386,92 L392,60 Z', C.amber),
           K.text(g, 63, 144, '浅、弥漫、地图状', { size: 12.5, anchor: 'middle', bold: true }), K.text(g, 211, 144, '口小底大、烧瓶样', { size: 12.5, anchor: 'middle', bold: true }), K.text(g, 359, 144, '与肠长轴平行', { size: 12.5, anchor: 'middle', bold: true })], 360); } },
@@ -170,7 +202,7 @@
       traps: [[3, '可溶性虫卵抗原引起虫卵肉芽肿和纤维化，是主要病理损害。'], [2, '尾蚴接触皮肤或黏膜后很快侵入。']],
       key: '血吸虫：雌雄异体、钉螺、尾蚴经皮、虫卵致病、吡喹酮', ref: ['第九章 · 血吸虫病', 284], dh: 210,
       draw: function (g) {
-        var a = icons(g, 36, [['🥚', '虫卵', '随粪入水'], ['🐌', '钉螺', '毛蚴侵入'], ['💧', '尾蚴', '疫水中'], ['🧑‍🌾', '人', '经皮肤感染']]);
+        var a = icons(g, 36, [['🥚', '虫卵', '随粪入水'], ['🐌', '钉螺', '毛蚴侵入'], ['cerc', '尾蚴', '疫水中'], ['🧑‍🌾', '人', '经皮肤感染']]);
         return seq(a.concat([K.card(g, 0, 112, W, 0, '雌雄异体', ['成虫寄生在门静脉系统，在血管内交配产卵，一条雌虫每天可产卵 2000～3000 个', '雌雄同体的是肝吸虫、肺吸虫、绦虫'], { color: C.red, size: 13, gap: 4 }).g])); } },
     { id: 'leptodrug', name: '钩体病的首选药物', short: '钩体首选药', group: '回忆考点题', kind: 'recall', src: '2024-01 仁济 回忆考点',
       q: '治疗钩端螺旋体病，国内首选的抗菌药物是', o: ['黄连素', '林可霉素', '左氧氟沙星', '青霉素', '庆大霉素'], a: 3, tm: [2],

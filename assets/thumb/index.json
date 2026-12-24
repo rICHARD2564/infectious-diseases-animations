@@ -1,12 +1,14 @@
 {
  "a2-cases": {
-  "scene": "ma3",
+  "scene": "ty1",
   "n": 42,
+  "area": "t14,20,494,290",
   "num": true
  },
  "big-cases": {
-  "scene": "schisto",
-  "n": 11
+  "scene": "cholera",
+  "n": 11,
+  "area": "all"
  },
  "cns-inf": {
   "scene": "jepath",
@@ -14,59 +16,69 @@
  },
  "enteric": {
   "scene": "inv",
-  "n": 9
+  "n": 9,
+  "area": "20,50,330,420"
  },
  "general": {
-  "scene": "fever",
+  "scene": "spectrum",
   "n": 10
  },
  "glossary": {
-  "scene": "incub",
-  "n": 38
+  "scene": "rose",
+  "n": 38,
+  "area": "all"
  },
  "hepatitis": {
-  "scene": "acute",
-  "n": 8
+  "scene": "hbv",
+  "n": 8,
+  "area": "520,90,750,310"
  },
  "hfrs": {
-  "scene": "fever",
-  "n": 8
+  "scene": "src",
+  "n": 8,
+  "area": "370,200,490,300"
  },
  "hiv": {
-  "scene": "nat",
+  "scene": "life",
   "n": 8
  },
  "lepto": {
-  "scene": "src",
-  "n": 8
+  "scene": "lung",
+  "n": 8,
+  "area": "20,40,330,420"
  },
  "parasites": {
-  "scene": "sacute",
+  "scene": "sgran",
   "n": 9
  },
  "recall": {
-  "scene": "pgl",
+  "scene": "jeroute",
   "n": 24,
+  "area": "t14,20,494,290",
   "num": true
  },
  "scan-bact": {
-  "scene": "nema",
+  "scene": "crypto",
   "n": 20
  },
  "scan-virus": {
-  "scene": "mumps",
-  "n": 16
+  "scene": "sfts",
+  "n": 16,
+  "area": "80,70,300,230"
  },
  "sepsis": {
-  "scene": "common",
-  "n": 9
+  "scene": "concept",
+  "n": 9,
+  "area": "20,50,640,190"
  },
  "short-qa": {
-  "scene": "je",
-  "n": 16
+  "scene": "gneg",
+  "n": 16,
+  "area": "all"
  },
  "typhoid": {
-  "scene": "signs",
-  "n": 8
+  "scene": "patho",
+  "n": 8,
+  "area": "20,110,940,260"
  }
 }

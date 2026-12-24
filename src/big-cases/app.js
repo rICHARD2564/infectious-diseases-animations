@@ -367,7 +367,7 @@
   function dSchisto(G) {
     var M = {};
     capt(G, '感染途径与鉴别关键');
-    var st = [['🐌', '钉螺逸出尾蚴'], ['💧', '接触疫水'], ['🖐', '经皮肤侵入'], ['🫀', '肺 → 肝发育'], ['🥚', '虫卵沉积肝、肠']];
+    var st = [['🐌', '钉螺逸出尾蚴'], ['water', '接触疫水'], ['🖐', '经皮肤侵入'], ['liver', '肺 → 肝发育'], ['🥚', '虫卵沉积肝、肠']];
     st.forEach(function (s, i) {
       var g = S('g', null, G), x = 44 + i * 86;
       K.icon(g, x, 36, s[0], 22); K.text(g, x, 64, s[1], { size: 11.5, anchor: 'middle' });
