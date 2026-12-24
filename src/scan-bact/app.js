@@ -131,6 +131,28 @@
     return { g: W, over: over, body: q0.body, set: function (k) { NG.setAttribute('opacity', k); EB.setAttribute('opacity', k); }, at: function (n) { var a = PT[n] || n; return [cx + a[0] * s, cy + a[1] * s]; }, clip: 'url(#' + id + ')' };
   };
     return M; })();
+  /* ---------- 伸出的舌面。white：白苔里透出红乳头（草莓舌）；否则苔脱、通红（杨梅舌） ---------- */
+  function plTongue(g, cx, y, white) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { transform: 'translate(' + cx + ',' + y + ')', class: 'flat' }, g), RED = white ? '#d4707a' : '#cf3346', sd = 7, i, j, a = '', D = 'M-31,2 C-34,24 -29,54 0,66 C29,54 34,24 31,2 C21,-6 -21,-6 -31,2 Z';
+    function R() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; } A.soft(G, D, DK, 5, .3, 3); var T0 = A.solid(G, D, RED, { ao: 11, aoo: .5, rim: 1.6, sw: 1.1 }), I = T0.inner;
+    if (white) { S('path', { d: 'M-22,-4 C-25,20 -21,44 0,53 C21,44 25,20 22,-4 Z', fill: '#efe7db', 'fill-opacity': .92, filter: A.blur(2.4) }, I); for (i = 0; i < 90; i++) { var x = (R() - .5) * 48, yy = R() * 52; a += 'M' + x.toFixed(1) + ',' + yy.toFixed(1) + 'l.5,1.8 '; } A.line(I, a, '#c9b9a6', .8, .7); }
+    A.soft(I, 'M0,2 C-1.5,20 -1,40 0,54', DK, 2.4, .34, 1); A.line(I, 'M1.4,4 C0,22 .5,40 1.2,52', '#fff', .7, .3);
+    for (j = 0; j < 7; j++) for (i = 0; i < 7; i++) { var px = -24 + i * 8 + (j % 2) * 4 + (R() - .5) * 3, py = 5 + j * 8 + (R() - .5) * 3; if (Math.abs(px) < 2.6 || Math.pow(px / 27, 2) + Math.pow((py - 22) / 38, 2) > 1) continue; S('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: 2.3, fill: A.grad(white ? '#c4263c' : '#a5122a', { hi: 52, lo: 40 }), stroke: mx('#8c1023', 80, DK), 'stroke-width': .5 }, I); S('circle', { cx: (px - .7).toFixed(1), cy: (py - .8).toFixed(1), r: .7, fill: '#fff', 'fill-opacity': .7 }, I); }
+    return G;
+  }
+  /* ---------- 张口看咽部：唇、上牙、软腭、悬雍垂、扁桃体、咽后壁、舌。半宽 128、半高 96。返回 { inner } ---------- */
+  function plThroat(g, cx, cy, k, pal) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { transform: 'translate(' + cx + ',' + cy + ') scale(' + (k || 1) + ')', class: 'flat' }, g), id = 'th' + (plThroat.n = (plThroat.n || 0) + 1), i, O = 'M-108,0 C-92,-46 -50,-71 0,-71 C50,-71 92,-46 108,0 C92,50 48,75 0,75 C-48,75 -92,50 -108,0 Z';
+    A.solid(G, 'M-128,0 C-112,-62 -58,-97 -22,-92 C-10,-90 -5,-85 0,-85 C5,-85 10,-90 22,-92 C58,-97 112,-62 128,0 C108,64 54,98 0,98 C-54,98 -108,64 -128,0 Z', '#b8605f', { ao: 20, aoo: .5, rim: 3, sw: 1.4 });
+    for (i = 0; i < 15; i++) { var x = -98 + i * 14; A.line(G, 'M' + x + ',' + (70 * Math.sqrt(Math.max(0, 1 - Math.pow(x / 112, 2))) + 8).toFixed(1) + ' l' + (x * .03).toFixed(1) + ',12', '#8a3d40', 1, .45); }
+    S('path', { d: O }, S('clipPath', { id: id }, G)); S('path', { d: O, fill: '#2b080d' }, G); var I = S('g', { 'clip-path': 'url(#' + id + ')' }, G);
+    S('ellipse', { cx: 0, cy: 12, rx: 58, ry: 58, fill: A.grad('#a8484d', { cx: .5, cy: .4, hi: 22, lo: 74 }) }, I); A.line(I, 'M-22,-4 C-16,10 -24,20 -18,36 M10,-8 C18,8 8,18 16,38 M-4,20 C-8,28 2,34 -2,46', '#7a1c28', 1, .55);
+    [-1, 1].forEach(function (s) { var Q = S('g', { transform: 'scale(' + s + ',1)' }, I); A.solid(Q, 'M34,80 C40,44 40,8 14,-20 C40,-20 58,8 58,80 Z', '#b9565a', { ao: 8, rim: 1, sw: .8 }); var t = A.solid(Q, 'M52,-4 C66,-10 78,2 79,20 C80,40 70,52 60,50 C48,46 44,12 52,-4 Z', '#c4646a', { ao: 10, aoo: .5, rim: 1.8, sw: 1 }); A.line(t.inner, 'M58,6 l2,3 M66,14 l-2,4 M58,22 l3,3 M68,30 l-3,3 M60,38 l2,3', '#6e1a26', 2, .7); });
+    if (pal) pal(S('g', { transform: 'scale(' + (1 / k).toFixed(4) + ') translate(' + -cx + ',' + -cy + ')' }, I)); else { var P = A.solid(I, 'M-120,-90 H120 V0 C100,-2 86,4 78,40 C76,8 62,-20 36,-28 C22,-32 13,-29 9,-20 C8,-4 6,14 0,16 C-6,14 -8,-4 -9,-20 C-13,-29 -22,-32 -36,-28 C-62,-20 -76,8 -78,40 C-86,4 -100,-2 -120,0 Z', '#d07c78', { ao: 13, aoo: .5, rim: 2.4, sw: 1.1 }); A.line(P.inner, 'M-60,-40 C-46,-52 -30,-46 -20,-56 M58,-40 C46,-50 34,-46 22,-58 M-78,-22 C-70,-30 -64,-30 -58,-38 M76,-22 C70,-30 62,-30 56,-40', '#b03a48', 1, .5); A.line(P.inner, 'M0,-70 V-26', DK, 1.4, .25); }
+    var TG = A.solid(I, 'M-100,84 C-96,50 -56,40 0,42 C56,40 96,50 100,84 Z', '#cc6f73', { ao: 14, aoo: .5, rim: 2.6, sw: 1.1 }); A.soft(TG.inner, 'M0,42 V80', DK, 3, .35, 1.4); var d = ''; for (i = 0; i < 60; i++) d += 'M' + (-84 + (i * 37) % 168) + ',' + (50 + (i * 13) % 26) + 'h1.6 '; A.line(TG.inner, d, '#f3b7b2', 1.6, .6);
+    for (i = -4; i < 4; i++) { var w = [23, 21, 18, 16][Math.min(3, i < 0 ? -i - 1 : i)], X = i < 0 ? -[23, 44, 62, 78][-i - 1] : [0, 23, 44, 62][i], yy = -72 + Math.pow((X + w / 2) / 104, 2) * 44; A.solid(I, 'M' + (X + .6) + ',' + yy.toFixed(1) + ' h' + (w - 1.2) + ' v14 q-1,6 -' + (w / 2 - .6) + ',6 q-' + (w / 2 - 1.6) + ',0 -' + (w / 2 - .6) + ',-6 Z', '#efe8d8', { ao: 5, aoo: .35, rim: 1, sw: .7, edge: '#a8987f' }); }
+    S('path', { d: O, fill: 'none', stroke: DK, 'stroke-width': 16, 'stroke-opacity': .45, filter: A.blur(6) }, I); S('path', { d: O, fill: 'none', stroke: '#7a3236', 'stroke-width': 1.6 }, G); G.inner = I; return G;
+  }
   var G1 = '甲类与动物源性', G2 = '呼吸道细菌', G3 = '腹泻、食物中毒与结核', G4 = '真菌与梅毒', G5 = '寄生虫', G6 = '医院感染与预防';
 
   var D = [
@@ -206,7 +228,7 @@
       fig: function (F, q) {
         H.cap(F, '弥漫充血 + 针尖样丘疹');
         H.man(F, q, [['neck', 'flush', { rx: 14, ry: 10, op: .5 }, 500], ['chest', 'flush', { rx: 40, ry: 34, op: .34, label: '疹间充血', lx: 90, ly: 100, color: C.red }, 700], ['abd', 'flush', { rx: 34, ry: 34, op: .3 }, 900], ['chest', 'macule', { r: 34, n: 46 }, 1200], ['abd', 'macule', { r: 30, n: 36 }, 1200], ['mouth', 'ring', { r: 12, color: '#f7efe6', lc: 'var(--ink)', label: '口周苍白圈', lx: 66, ly: 34, size: 13 }, 1700], ['axR', 'ring', { r: 9, color: C.acc, label: '皱褶处线状疹', lx: -60, ly: 78, size: 13 }, 2200]], { y: 46, s: .84 });
-        var g = S('g', null, F); [[100, '草莓舌', '#f3e9e4'], [272, '杨梅舌', '#d8485c']].forEach(function (r) { S('path', { d: 'M' + (r[0] - 30) + ',356 q0,60 30,62 q30,-2 30,-62 Z', fill: r[2], stroke: '#a8394a', 'stroke-width': 1.6 }, g); for (var i = 0; i < 16; i++) S('circle', { cx: r[0] - 20 + (i % 5) * 10, cy: 366 + Math.floor(i / 5) * 12, r: 2.6, fill: '#b3162a' }, g); K.text(g, r[0], 440, r[1], { size: 13.5, bold: true, anchor: 'middle' }); }); K.arrow(g, 146, 386, 224, 386, { w: 2.2, color: C.mut, label: '白苔脱落' }); q.show(g, 2700);
+        var g = S('g', null, F); [[100, '草莓舌', '#f3e9e4'], [272, '杨梅舌', '#d8485c']].forEach(function (r) { plTongue(g, r[0], 356, r[1] === '草莓舌'); K.text(g, r[0], 440, r[1], { size: 13.5, bold: true, anchor: 'middle' }); }); K.arrow(g, 146, 386, 224, 386, { w: 2.2, color: C.mut, label: '白苔脱落' }); q.show(g, 2700);
       } },
     { id: 'diph', name: '白喉', short: '白喉', group: G2, p: '第 10 版 p172–175',
       rows: [
@@ -221,8 +243,8 @@
       mix: '急性扁桃体炎：渗出物限于扁桃体，松软易剥离；鹅口疮白膜易擦去。',
       fig: function (F, q) {
         H.cap(F, '咽部假膜');
-        var g = S('g', null, F); S('ellipse', { cx: 186, cy: 160, rx: 128, ry: 96, fill: '#b5404c', stroke: '#7a2430', 'stroke-width': 3 }, g); S('ellipse', { cx: 186, cy: 150, rx: 92, ry: 66, fill: '#5e1722' }, g); S('path', { d: 'M178,86 q8,40 8,48 q0,-8 8,-48 Z', fill: '#d9606c' }, g); S('path', { d: 'M86,214 q100,-46 200,0 q-30,44 -100,44 q-70,0 -100,-44 Z', fill: '#d8707a' }, g); q.show(g, 300);
-        var m = S('g', null, F); [[110, 150], [262, 150]].forEach(function (p) { S('ellipse', { cx: p[0], cy: p[1], rx: 24, ry: 32, fill: '#c85a66' }, m); S('path', { d: Sh.smooth([[p[0] - 20, p[1] - 12], [p[0], p[1] - 26], [p[0] + 18, p[1] - 8], [p[0] + 14, p[1] + 18], [p[0] - 10, p[1] + 24]], true), fill: '#cfd2cc', stroke: '#8d938c', 'stroke-width': 1.6 }, m); }); q.show(m, 1100);
+        var g = S('g', null, F); var TH = plThroat(g, 186, 160, 1); q.show(g, 300);
+        var m = S('g', { class: 'flat' }, TH.inner), PM = window.Atlas; [-1, 1].forEach(function (s) { var Z = S('g', { transform: 'scale(' + s + ',1)' }, m), M1 = PM.solid(Z, 'M50,-10 C58,-20 78,-10 82,8 C88,30 80,54 66,58 C52,60 50,46 44,34 C40,22 42,2 50,-10 Z', '#c3c8bf', { ao: 8, aoo: .4, rim: 2, sw: 1.2, edge: '#7f867e' }); PM.line(M1.inner, 'M52,2 C60,8 66,2 74,10 M48,18 C58,24 66,18 78,28 M52,36 C60,40 68,36 76,44 M60,-8 C62,8 58,26 64,54', '#8d948b', 1.1, .7); PM.line(M1.inner, 'M56,12 h1 M68,22 h1 M58,32 h1 M70,38 h1', '#6d726b', 2, .6); }); PM.solid(m, 'M-44,-6 C-34,-26 -18,-32 -9,-24 C-6,-14 -7,-2 -10,2 C-20,-8 -32,-4 -40,8 Z', '#c3c8bf', { ao: 5, aoo: .35, rim: 1.4, sw: 1, edge: '#7f867e' }); PM.line(m, 'M-49,42 l-3,5 M49,40 l4,5 M-43,10 l-3,4', '#b3162a', 2.4, .9); q.show(m, 1100);
         H.card(F, q, 274, '假膜特点', ['灰白、片状、边缘清楚', '不易剥离，强剥则基底出血'], C.red, 1700);
         H.card(F, q, 370, '外毒素走远处', '心肌炎（第 2–3 周，主要死因）、软腭等神经麻痹（第 3–4 周）', C.purple, 2400);
       } },

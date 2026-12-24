@@ -258,15 +258,22 @@
       ['荨麻疹', '病毒性肝炎、蠕虫蚴移行症、丝虫病', C.amber, 'ur'],
       ['焦痂', '虫媒叮咬处：恙虫病', C.purple, 'es']
     ];
+  /* ---------- 皮疹形态：一小块皮肤上画出高低和颜色。mp 斑丘疹 pe 出血疹 ve 疱疹 ur 风团 es 焦痂 ---------- */
+  function plRash(g, cx, cy, kind) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, SK = 'var(--skin)', G = S('g', { class: 'flat' }, g), e = 13, i, s = '', RED = '#d2475a', B = A.solid(G, 'M' + (cx - 71) + ',' + (cy - 13) + ' q0,-7 7,-7 h128 q7,0 7,7 v26 q0,7 -7,7 h-128 q-7,0 -7,-7 Z', SK, { ao: 9, aoo: .35, rim: 2, sw: 1 }), I = B.inner; function R(n) { e = e * 16807 % 2147483647; return e % n; }
+    for (i = 0; i < 46; i++) { var x = cx - 72 + R(142), y = cy - 19 + R(38); s += 'M' + x + ',' + y + ' l' + (4 + R(6)) + ',' + (R(5) - 2) + ' '; } A.line(I, s, mx(SK, 66, DK), .7, .4); s = ''; for (i = 0; i < 60; i++) s += 'M' + (cx - 70 + R(140)) + ',' + (cy - 18 + R(36)) + 'h.1 '; A.line(I, s, mx(SK, 50, DK), 1, .45);
+    function glow(x, y, rx, ry, c, op) { S('ellipse', { cx: x, cy: y, rx: rx, ry: ry, fill: c, 'fill-opacity': op, filter: A.blur(Math.max(1, Math.min(rx, ry) * .3).toFixed(1)) }, I); }
+    function dome(x, y, r, c, o) { S('ellipse', { cx: x + r * .3, cy: y + r * .45, rx: r * 1.1, ry: r * .95, fill: DK, 'fill-opacity': .28, filter: A.blur(1) }, I); S('circle', { cx: x, cy: y, r: r, fill: A.grad(c, { hi: 58, lo: 34 }), stroke: mx(c, 60, DK), 'stroke-width': .6 }, I); S('ellipse', { cx: x - r * .32, cy: y - r * .4, rx: r * .34, ry: r * .2, fill: '#fff', 'fill-opacity': o || .55 }, I); }
+    if (kind === 'mp') [[-40, -6], [-22, 8], [-6, -8], [10, 6], [28, -5], [44, 7], [-50, 9]].forEach(function (p, k) { glow(cx + p[0], cy + p[1], 9, 8, RED, .5); if (k % 3 !== 1) dome(cx + p[0], cy + p[1], 4.2, '#d9606f', .4); });
+    if (kind === 'pe') { for (i = 0; i < 16; i++) { var px = cx - 58 + (i * 37 % 116), py = cy - 12 + (i * 13 % 24); glow(px, py, 2.6, 2.6, '#b3162a', .5); S('circle', { cx: px, cy: py, r: 1.5, fill: '#9c1024' }, I); } glow(cx + 36, cy, 16, 10, '#8a6a4a', .45); S('path', { d: Sh.smooth([[cx + 23, cy], [cx + 28, cy - 7], [cx + 38, cy - 6], [cx + 48, cy - 3], [cx + 47, cy + 4], [cx + 38, cy + 8], [cx + 27, cy + 6]], true), fill: '#5e2360', 'fill-opacity': .82, filter: A.blur(1.2) }, I); }
+    if (kind === 've') [[-40, 0], [-18, -6], [4, 6], [26, -4], [46, 6]].forEach(function (p, j) { glow(cx + p[0], cy + p[1], 11, 9, RED, .55); dome(cx + p[0], cy + p[1], 5.6, j === 4 ? '#e3cf7c' : '#e9ddd6', .85); if (j < 4) S('circle', { cx: cx + p[0] + .5, cy: cy + p[1] + .6, r: 1.1, fill: mx(RED, 60, DK), 'fill-opacity': .55 }, I); });
+    if (kind === 'ur') [[-30, -2, 18, 9], [8, 4, 22, 10], [44, -6, 12, 7]].forEach(function (p) { glow(cx + p[0], cy + p[1], p[2] * 1.4, p[3] * 1.4, RED, .5); A.solid(I, Sh.smooth([[cx + p[0] - p[2], cy + p[1] + 1], [cx + p[0] - p[2] * .5, cy + p[1] - p[3]], [cx + p[0] + p[2] * .3, cy + p[1] - p[3] * .8], [cx + p[0] + p[2], cy + p[1] - 1], [cx + p[0] + p[2] * .5, cy + p[1] + p[3]], [cx + p[0] - p[2] * .4, cy + p[1] + p[3] * .8]], true), '#eec0bd', { ao: 5, aoo: .4, rim: 1.8, sw: .8, edge: '#c75468' }); });
+    if (kind === 'es') { glow(cx, cy, 24, 16, RED, .7); A.solid(I, A.ell(cx, cy, 13, 10), '#b5665c', { ao: 4, rim: 1.4, sw: .8 }); var C = A.solid(I, Sh.smooth([[cx - 8.500, cy], [cx - 5, cy - 6], [cx + 2, cy - 6.500], [cx + 8, cy - 2], [cx + 7, cy + 4], [cx, cy + 6.500], [cx - 6, cy + 5]], true), '#231714', { ao: 4, rim: 1.6, sw: .8 }); A.line(C.inner, 'M' + (cx - 5) + ',' + (cy - 2) + ' l4,2 l2,-3 M' + (cx + 1) + ',' + (cy + 1) + ' l3,2 M' + (cx - 3) + ',' + (cy + 3) + ' l3,-1', '#6a4a3c', .9, .8); }
+    return G;
+  }
     var cards = types.map(function (t, i) {
       var x = 24 + i * 184.4, c = K.card(g, x, 286, 174, 0, t[0], [], { color: t[2], tsize: 15 });
-      var sw = S('rect', { x: x + 16, y: 316, width: 142, height: 38, rx: 8, fill: 'var(--skin)', stroke: 'var(--skin-edge)' }, c.g);
-      var cx = x + 87, cy = 335, k;
-      if (t[3] === 'mp') [[-40, -6], [-22, 8], [-6, -8], [10, 6], [28, -5], [44, 7], [-50, 9]].forEach(function (p) { S('circle', { cx: cx + p[0], cy: cy + p[1], r: 4, fill: '#e57f8f', stroke: '#c75468', 'stroke-width': .6 }, c.g); });
-      if (t[3] === 'pe') { for (k = 0; k < 16; k++) S('circle', { cx: cx - 58 + (k * 37 % 116), cy: cy - 12 + (k * 13 % 24), r: 1.6, fill: '#b3162a' }, c.g); S('ellipse', { cx: cx + 36, cy: cy, rx: 12, ry: 7, fill: '#6d2b6b', 'fill-opacity': .7 }, c.g); }
-      if (t[3] === 've') [[-40, 0], [-18, -6], [4, 6], [26, -4], [46, 6]].forEach(function (p, j) { S('circle', { cx: cx + p[0], cy: cy + p[1], r: 5, fill: j === 4 ? '#f3e3a1' : '#fff7f0', stroke: '#e0697c', 'stroke-width': 1.2 }, c.g); });
-      if (t[3] === 'ur') [[-30, -2, 18, 9], [8, 4, 22, 10], [44, -6, 12, 7]].forEach(function (p) { S('ellipse', { cx: cx + p[0], cy: cy + p[1], rx: p[2], ry: p[3], fill: '#f6d1d6', stroke: '#e57f8f', 'stroke-width': 1.2 }, c.g); });
-      if (t[3] === 'es') { S('ellipse', { cx: cx, cy: cy, rx: 12, ry: 9, fill: 'var(--lesion)', 'fill-opacity': .45 }, c.g); S('ellipse', { cx: cx, cy: cy, rx: 6.5, ry: 5, fill: '#231a17' }, c.g); }
+      plRash(c.g, x + 87, 335, t[3]);
       var p = K.para(c.g, x + 12, 376, t[1], { size: 12, width: 152 });
       c.p = p;
       return c;

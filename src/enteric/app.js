@@ -4,6 +4,23 @@
   var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, C = K.C;
 
   /* 结肠示意：返回各段，便于高亮 */
+  /* ---------- 整条结肠：一次画完，结肠袋连贯；病变段用柔边蒙版换色，不露接头。返回 hl(段名数组, 颜色) ---------- */
+  function plColon(g, P) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, cut = function (k) { return P[k].replace(/^M[^A-Za-z]+/, ' '); }, all = P.cecum + ['asc', 'trans', 'desc', 'sig'].map(cut).join(''), full = all + cut('rect'), N = plColon.n = (plColon.n || 0) + 1, Z = S('g', { class: 'flat', fill: 'none', 'stroke-linejoin': 'round' }, g), done = {};
+    function draw(G, c) {
+      A.tube(G, P.ileum, 11, c, { ends: [1, 0] });
+      var E = S('g', { stroke: mx(c, 42, DK) }, G), H = S('g', { stroke: c, style: 'filter:' + Sh.fx('vol', 5) }, G);
+      [[E, 2.4], [H, 0]].forEach(function (q) { S('path', { d: full, 'stroke-width': 19 + q[1], 'stroke-linecap': 'round' }, q[0]); S('path', { d: all, 'stroke-width': 25 + q[1], 'stroke-linecap': 'round', 'stroke-dasharray': '.1 13.4' }, q[0]); });
+      S('path', { d: all, stroke: mx(c, 36, DK), 'stroke-width': 19, 'stroke-dasharray': '1.5 12', 'stroke-dashoffset': -6, 'stroke-opacity': .5, filter: A.blur(.6) }, G); S('path', { d: all, stroke: mx(c, 50, '#fff3ea'), 'stroke-width': 14, 'stroke-dasharray': '1.6 11.9', 'stroke-dashoffset': -7.6, 'stroke-opacity': .4, filter: A.blur(.6) }, G);
+      A.line(G, full, mx(c, 46, '#fff3ea'), 2.8, .42); A.line(G, full, mx(c, 50, DK), .7, .4);
+    }
+    draw(S('g', null, Z), 'var(--gut)');
+    return function (keys, c) {
+      var id = 'pc' + N + keys.join(''); if (done[id]) return; done[id] = 1;
+      var m = S('mask', { id: id, maskUnits: 'userSpaceOnUse', x: -30, y: -30, width: 340, height: 340 }, Z), end = keys[keys.length - 1] === 'rect' ? ' l0,20' : ''; S('path', { d: P[keys[0]] + keys.slice(1).map(cut).join('') + end, stroke: '#fff', 'stroke-width': 38, filter: A.blur(2.6) }, m); if (keys[0] === 'cecum') S('circle', { cx: 42, cy: 204, r: 24, fill: '#fff', filter: A.blur(2.6) }, m);
+      draw(S('g', { mask: 'url(#' + id + ')' }, Z), c);
+    };
+  }
   function colon(g, x, y, s) {
     var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g), seg = {};
     var P = {
@@ -15,20 +32,13 @@
       sig: 'M236,168 C236,206 206,214 186,198 C168,184 150,190 146,206',
       rect: 'M146,206 L146,252'
     };
-    var OUT = S('g', null, G), MID = S('g', null, G), TOP = S('g', { 'pointer-events': 'none' }, G);
-    Object.keys(P).forEach(function (k) {
-      var w = k === 'ileum' ? 10 : 22, a = { d: P[k], fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
-      S('path', Object.assign({ stroke: 'var(--mus-edge)', 'stroke-width': w + 3.4 }, a), OUT);
-      seg[k] = S('path', Object.assign({ stroke: 'var(--gut)', 'stroke-width': w }, a), MID);
-      if (k !== 'ileum') S('path', { d: P[k], fill: 'none', stroke: 'var(--mus-edge)', 'stroke-opacity': .5, 'stroke-width': w - 1, 'stroke-dasharray': '1.5 14', 'stroke-dashoffset': -7 }, TOP);
-      S('path', Object.assign({ stroke: '#fff', 'stroke-opacity': .2, 'stroke-width': w * .3 }, a), TOP);
-    });
+    var HL = plColon(G, P);
     T(G, 11, 120, '升', { 'font-size': 13, 'text-anchor': 'end', class: 't-mut' }); T(G, 255, 120, '降', { 'font-size': 13, class: 't-mut' });
     T(G, 133, 6, '横结肠', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
     T(G, 34, 236, '盲肠', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' }); T(G, 212, 238, '乙状', { 'font-size': 13, class: 't-mut' });
     T(G, 168, 254, '直肠', { 'font-size': 13, class: 't-mut' }); T(G, 72, 186, '回肠末段', { 'font-size': 12, class: 't-mut' });
     seg.g = G;
-    seg.hl = function (keys, color) { keys.forEach(function (k) { seg[k].setAttribute('stroke', color); }); };
+    seg.hl = HL;
     return seg;
   }
 

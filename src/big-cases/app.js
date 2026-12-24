@@ -397,15 +397,25 @@
     var M = {}, c = S('g', { transform: 'translate(4,18) scale(.86)' }, G), seg = {};
     capt(G, '病变部位与粪便镜检');
     var P = { ileum: 'M120,196 C100,198 78,198 58,194', cecum: 'M44,206 C30,206 26,190 30,176', asc: 'M30,176 L30,58', trans: 'M30,58 C30,30 60,26 130,30 C200,26 236,30 236,58', desc: 'M236,58 L236,168', sig: 'M236,168 C236,206 206,214 186,198 C168,184 150,190 146,206', rect: 'M146,206 L146,252' };
-    var OUT = S('g', null, c), MID = S('g', null, c), TOP = S('g', { 'pointer-events': 'none' }, c);
-    Object.keys(P).forEach(function (k) {
-      var w = k === 'ileum' ? 10 : 22, a = { d: P[k], fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
-      S('path', Object.assign({ stroke: 'var(--mus-edge)', 'stroke-width': w + 3.4 }, a), OUT);
-      seg[k] = S('path', Object.assign({ stroke: 'var(--gut)', 'stroke-width': w }, a), MID);
-      if (k !== 'ileum') S('path', { d: P[k], fill: 'none', stroke: 'var(--mus-edge)', 'stroke-opacity': .5, 'stroke-width': w - 1, 'stroke-dasharray': '1.5 14', 'stroke-dashoffset': -7 }, TOP);
-      S('path', Object.assign({ stroke: '#fff', 'stroke-opacity': .2, 'stroke-width': w * .3 }, a), TOP);
-    });
-    add(M, 3, function () { ['sig', 'rect'].forEach(function (k) { seg[k].setAttribute('stroke', '#e0605a'); }); });
+  /* ---------- 整条结肠：一次画完，结肠袋连贯；病变段用柔边蒙版换色，不露接头。返回 hl(段名数组, 颜色) ---------- */
+  function plColon(g, P) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, cut = function (k) { return P[k].replace(/^M[^A-Za-z]+/, ' '); }, all = P.cecum + ['asc', 'trans', 'desc', 'sig'].map(cut).join(''), full = all + cut('rect'), N = plColon.n = (plColon.n || 0) + 1, Z = S('g', { class: 'flat', fill: 'none', 'stroke-linejoin': 'round' }, g), done = {};
+    function draw(G, c) {
+      A.tube(G, P.ileum, 11, c, { ends: [1, 0] });
+      var E = S('g', { stroke: mx(c, 42, DK) }, G), H = S('g', { stroke: c, style: 'filter:' + Sh.fx('vol', 5) }, G);
+      [[E, 2.4], [H, 0]].forEach(function (q) { S('path', { d: full, 'stroke-width': 19 + q[1], 'stroke-linecap': 'round' }, q[0]); S('path', { d: all, 'stroke-width': 25 + q[1], 'stroke-linecap': 'round', 'stroke-dasharray': '.1 13.4' }, q[0]); });
+      S('path', { d: all, stroke: mx(c, 36, DK), 'stroke-width': 19, 'stroke-dasharray': '1.5 12', 'stroke-dashoffset': -6, 'stroke-opacity': .5, filter: A.blur(.6) }, G); S('path', { d: all, stroke: mx(c, 50, '#fff3ea'), 'stroke-width': 14, 'stroke-dasharray': '1.6 11.9', 'stroke-dashoffset': -7.6, 'stroke-opacity': .4, filter: A.blur(.6) }, G);
+      A.line(G, full, mx(c, 46, '#fff3ea'), 2.8, .42); A.line(G, full, mx(c, 50, DK), .7, .4);
+    }
+    draw(S('g', null, Z), 'var(--gut)');
+    return function (keys, c) {
+      var id = 'pc' + N + keys.join(''); if (done[id]) return; done[id] = 1;
+      var m = S('mask', { id: id, maskUnits: 'userSpaceOnUse', x: -30, y: -30, width: 340, height: 340 }, Z), end = keys[keys.length - 1] === 'rect' ? ' l0,20' : ''; S('path', { d: P[keys[0]] + keys.slice(1).map(cut).join('') + end, stroke: '#fff', 'stroke-width': 38, filter: A.blur(2.6) }, m); if (keys[0] === 'cecum') S('circle', { cx: 42, cy: 204, r: 24, fill: '#fff', filter: A.blur(2.6) }, m);
+      draw(S('g', { mask: 'url(#' + id + ')' }, Z), c);
+    };
+  }
+    var HL = plColon(c, P);
+    add(M, 3, function () { HL(['sig', 'rect'], '#e0605a'); });
     add(M, 3, K.text(G, 124, 116, '乙状结肠、直肠', { size: 13, bold: true, color: C.red, anchor: 'middle' }));
     add(M, 3, K.text(G, 124, 134, '弥漫性炎症、浅表溃疡', { size: 12, color: C.red, anchor: 'middle' }));
     add(M, 1, K.pill(G, 232, 34, '粪-口途径', { color: C.teal, size: 12 }));
